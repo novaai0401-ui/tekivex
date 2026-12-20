@@ -17,7 +17,7 @@
   <meta name="msvalidate.01" content="15ACD6CF5E1FCB9BA9E115BA8C0B6BD8" />
   <meta name="google-site-verification" content="iJGXqeB5Lxtpbl6GP-wcDDNHViHyKCE7WTeu08E4F7Y" />
 
-  <title>Pyntra — Nobody reads the fine print. Read, edit and protect documents in your browser</title>
+  <title>Pyntra — Read, fix, hide and prove any document, free in your browser</title>
   <meta name="description" content="Pyntra is a free, private tool that runs 100% in your browser. Edit PDFs, Word, Excel &amp; PowerPoint, truly redact and sign, convert and compress files, scan documents, fill &amp; create PDF forms, password-protect PDFs, and co-edit in real time. No account, no upload — your files never leave your device." />
   <meta name="keywords" content="Pyntra, Pyntra app, Pyntra editor, free pdf editor, edit pdf online, pdf to word, edit word excel powerpoint online, convert heic to jpg, compress pdf, document scanner, pdf form filler, pdf form builder, password protect pdf, remove pdf password, real-time document collaboration, private no-upload editor, browser document studio, offline pdf editor pwa" />
   <meta name="application-name" content="Pyntra" />
@@ -107,172 +107,330 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is Pyntra?", "acceptedAnswer": { "@type": "Answer", "text": "Pyntra is a free, private tool that runs entirely in your web browser. It lets you edit PDFs and Office documents, redact and sign, convert and compress files, scan documents, create and fill PDF forms, protect PDFs, and collaborate in real time — without uploading your files anywhere." } },
-      { "@type": "Question", "name": "Is Pyntra free?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pyntra is free to use, with no account required and no watermark on your output." } },
-      { "@type": "Question", "name": "Are my files uploaded to a server?", "acceptedAnswer": { "@type": "Answer", "text": "No. Everything runs client-side in your browser, so your documents never leave your device. Real-time collaboration is end-to-end encrypted." } },
-      { "@type": "Question", "name": "Can I edit Word, Excel and PowerPoint files?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pyntra opens and edits Word (.docx), Excel (.xlsx), PowerPoint (.pptx) and OpenDocument files in their native formats, and can convert between them and PDF." } },
-      { "@type": "Question", "name": "Does Pyntra work offline?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Pyntra is an installable PWA — add it to your device and it keeps working offline. Your work autosaves locally and reopens automatically." } },
-      { "@type": "Question", "name": "Can I collaborate with others?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Share a link to co-edit a document in real time across devices, with built-in chat and screen sharing. The connection is end-to-end encrypted." } }
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is Pyntra free?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The tools are free to use, with no account and no watermark on what you save."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an account?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No, not for the tools. Signing in is only for the AI and the organisation features that a Pyntra server may include."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How large a file can I open?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The book reader takes a PDF or EPUB up to 1 GB, and other kinds of file up to 150 MB. Beyond that, the limit is the memory of your device."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I read a scanned book?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. Its words cannot be searched or read aloud."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Are my files uploaded?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Files are opened and changed in your browser and stay on your device. Real-time collaboration is end-to-end encrypted."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does it work offline?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Install it as an app and it keeps working without a connection."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I edit Word, Excel and PowerPoint?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. They open in their own editors, and you can convert to and from PDF."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which AI models can I use?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any you choose: a model that runs on your device, a model on your own computer, or a hosted model with your own key. Where a Pyntra server includes AI, it calls free models only and tries another when one is busy."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who sees what I ask an AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "That depends on the model you choose. A model on your device sends nothing anywhere. With your own key, the provider you chose sees the question. With included AI, the Pyntra server passes the question to a hosted model and keeps no copy. Do not paste secrets."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there advertising?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "There are no ads in the tools, in your files or in any answer. A Pyntra server that includes AI may show one labelled sponsor line above the chat box, which you can close. A sponsor never sees your chats or your files."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is the catch finder legal advice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. It points out common clause patterns worth a second look and quotes the sentence so you can judge it."
+      }
+    }
+  ]
+}
   </script>
 
 <style>
-/* The page is a marked-up document: black bars are the brand; uncovering one turns it into highlighter. System fonts only (the CSP allows no font hosts). */
+/* System fonts only (the CSP allows no font hosts). The hero picture is drawn here, in the page, not fetched. */
 :root {
-  --desk: #dfe3e8; --paper: #fbfcfd; --ink: #14171d; --soft: #545c69; --rule: #c3c9d2;
-  --bar: #14171d; --on-bar: #fbfcfd; --hi: #ffe24a; --hi-soft: #fff3ab; --on-hi: #14171d; --miss: #c8321f; --cta: #2e5bff;
-  --display: "Bahnschrift Condensed", "Arial Narrow", "Roboto Condensed", Impact, sans-serif;
-  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --doc: "Courier New", Courier, ui-monospace, monospace;
+  --bg: #ffffff; --ink: #14171d; --soft: #515a68; --rule: #dfe4ea; --card: #ffffff; --tint: #f4f7fb; --cta: #1f49e0; --on-cta: #ffffff; --chip: #ffffff;
+  --sky1: #9fd3ff; --sky2: #e9f6ff; --far: #8fb5dd; --mid: #6fae8a; --near: #3f8f5f; --lake: #cdeaff; --sun: #fff3b8; --leaf: #2d6f49;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root {
-  --desk: #12151b; --paper: #1c2029; --ink: #eceff3; --soft: #a2abb9; --rule: #39404d;
-  --bar: #eceff3; --on-bar: #14171d; --hi-soft: #5c5220; --miss: #ff7d69; --cta: #5b80ff; color-scheme: dark;
+  --bg: #10131a; --ink: #eceff3; --soft: #a9b2c0; --rule: #2c3340; --card: #181d27; --tint: #151a23; --cta: #6f8dff; --on-cta: #0b1020; --chip: #1c2230;
+  --sky1: #0f1e3d; --sky2: #24385f; --far: #2c446c; --mid: #24503c; --near: #17382a; --lake: #2a4a78; --sun: #d9e3ff; --leaf: #0f2a1d; color-scheme: dark;
 } }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--desk); color: var(--ink); font: 400 16px/1.55 var(--body); }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--body); }
 a { color: inherit; }
 .wrap { max-width: 1120px; margin: 0 auto; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
-:focus-visible { outline: 3px solid var(--miss); outline-offset: 2px; }
-.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-block: 16px; }
-.logo { font: 800 26px/1 var(--display); text-transform: uppercase; text-decoration: none; letter-spacing: .01em; }
-.logo i { display: inline-block; width: 1.4em; height: .7em; background: var(--bar); margin-left: .12em; vertical-align: -.02em; }
-.nav { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; }
-.btn { display: inline-block; padding: 11px 18px; border: 2px solid var(--ink); background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none; }
-.btn.ghost { background: transparent; color: var(--ink); }
-.btn.cta { background: var(--cta); border-color: var(--cta); color: #fff; }
-.stage { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; padding-block: 20px 56px; align-items: start; }
-h1 { font: 800 clamp(54px, 8vw, 100px)/.92 var(--display); text-transform: uppercase; margin: 0 0 18px; text-wrap: balance; }
-.hbar { border: 0; padding: 0 .1em; background: var(--bar); color: var(--bar); font: inherit; text-transform: inherit; cursor: pointer; transition: background .25s, color .25s; }
-.hbar[aria-pressed="true"] { background: var(--hi); color: var(--on-hi); }
-.lead { font-size: 19px; max-width: 34em; margin: 0 0 20px; }
-.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
-.house { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); font-size: 15px; }
-.house li { padding-block: 9px; border-bottom: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; }
-.house span:last-child { color: var(--soft); text-align: right; }
-.sheet { background: var(--paper); box-shadow: 0 1px 0 var(--rule), 8px 8px 0 var(--rule); padding: 22px clamp(16px, 3.4vw, 32px) 26px; min-width: 0; }
-.docmeta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; font: 13px/1.3 var(--doc); color: var(--soft); border-bottom: 1px dashed var(--rule); padding-bottom: 8px; margin-bottom: 14px; }
-.doctitle { font: 700 17px/1.3 var(--doc); margin: 0 0 10px; }
-.doc { font: 17px/2 var(--doc); margin: 0 0 18px; overflow-wrap: anywhere; }
-.doc s { text-decoration: none; background: var(--bar); color: transparent; padding: 1px 2px; user-select: none; }
-.next { font: 13px/1.4 var(--doc); color: var(--soft); margin: 12px 0 0; }
-section.band { padding-block: 52px; border-top: 2px solid var(--ink); }
-h2 { font: 800 clamp(36px, 5.2vw, 58px)/1 var(--display); text-transform: uppercase; margin: 0 0 10px; text-wrap: balance; }
-.sub { max-width: 40em; margin: 0 0 26px; color: var(--soft); font-size: 17px; }
-.proof { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.pcard { background: var(--paper); padding: 18px; min-width: 0; }
-.pcard h3 { font: 800 22px/1.1 var(--display); text-transform: uppercase; margin: 0 0 10px; }
-.pline { font: 16px/1.8 var(--doc); margin: 0; }
-.pline s { text-decoration: none; background: var(--bar); color: var(--bar); padding-inline: 3px; }
-.pline em { font-style: normal; background: var(--bar); color: transparent; padding-inline: 3px; user-select: none; }
-.pres { min-height: 3.2em; margin: 12px 0 0; font: 700 15px/1.45 var(--doc); }
-.pres.bad { color: var(--miss); }
-.pres.bad b { background: var(--hi); color: var(--on-hi); padding-inline: 3px; }
-.moves { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-.move { padding: 14px 18px 8px 0; min-width: 0; }
-.move + .move { border-left: 1px solid var(--rule); padding-left: 18px; }
-.move h3 { font: 800 34px/1 var(--display); text-transform: uppercase; margin: 0 0 6px; }
-.move p { margin: 0 0 10px; font-size: 15.5px; }
-.move ul { margin: 0; padding: 0; list-style: none; font: 14px/1.7 var(--doc); color: var(--soft); }
-.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; }
-.faq div { border-top: 1px solid var(--rule); padding-block: 14px; }
-.faq h3 { margin: 0 0 4px; font-size: 17px; }
-.faq p { margin: 0; color: var(--soft); }
-footer { border-top: 2px solid var(--ink); padding-block: 18px 30px; font: 13px/1.6 var(--doc); color: var(--soft); }
-footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; }
+:focus-visible { outline: 3px solid var(--cta); outline-offset: 2px; border-radius: 6px; }
+.top { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--rule); }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; padding-block: 12px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 21px; text-decoration: none; letter-spacing: -.01em; }
+.logo i { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--ink); color: var(--bg); font-style: normal; font-size: 18px; }
+.nav { display: flex; flex-wrap: wrap; gap: 4px 22px; font-size: 15px; font-weight: 500; }
+.nav a { text-decoration: none; padding: 6px 2px; }
+.nav a:hover { text-decoration: underline; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); font-weight: 600; font-size: 15px; text-decoration: none; cursor: pointer; font-family: inherit; }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--rule); }
+.btn.cta { background: var(--cta); border-color: var(--cta); color: var(--on-cta); }
+.hero { position: relative; overflow: hidden; min-height: 500px; padding: 0 0 150px; }
+.hero svg.scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero .wrap { position: relative; display: flex; flex-direction: column; align-items: center; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ask { width: min(100%, 880px); background: var(--card); border: 1px solid var(--rule); border-top: 0; border-radius: 0 0 26px 26px; box-shadow: 0 18px 50px rgba(15, 23, 42, .18); padding: 18px 18px 14px; }
+.ask textarea { display: block; width: 100%; min-height: 84px; resize: none; border: 0; background: transparent; color: var(--ink); font: 400 20px/1.4 var(--body); padding: 8px 10px; }
+.ask textarea::placeholder { color: var(--soft); }
+.ask textarea:focus { outline: none; }
+.ask:focus-within { border-color: var(--cta); box-shadow: 0 18px 50px rgba(15, 23, 42, .18), 0 0 0 3px color-mix(in srgb, var(--cta) 30%, transparent); }
+.askrow { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.pill { display: inline-flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); font-size: 14.5px; font-weight: 500; text-decoration: none; }
+.pill:hover { border-color: var(--ink); }
+.askrow .note { color: var(--soft); font-size: 13.5px; flex: 1 1 200px; }
+.send { margin-left: auto; width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); cursor: pointer; display: grid; place-items: center; }
+.send svg, .pill svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 26px; }
+.chips .pill { box-shadow: 0 4px 14px rgba(15, 23, 42, .12); padding: 10px 18px; font-size: 15px; }
+.strip { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 34px; padding-block: 34px; border-bottom: 1px solid var(--rule); color: var(--soft); }
+.strip a { font-weight: 500; color: var(--ink); text-underline-offset: 3px; }
+.strip ul { display: flex; flex-wrap: wrap; gap: 10px 30px; list-style: none; margin: 0; padding: 0; font-size: 20px; font-weight: 700; letter-spacing: -.01em; }
+.band { padding-block: 64px; }
+.band.tint { background: var(--tint); }
+h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -.02em; margin: 0 0 12px; text-wrap: balance; }
+h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+h3 { font-size: 18px; margin: 0 0 6px; }
+.sub { color: var(--soft); font-size: 18px; max-width: 44em; margin: 0 0 30px; }
+.intro { text-align: center; padding-block: 56px 8px; }
+.intro .sub { margin-inline: auto; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.card { background: var(--card); border: 1px solid var(--rule); border-radius: 16px; padding: 20px; min-width: 0; }
+.card p { margin: 0; color: var(--soft); }
+.card .more { display: inline-block; margin-top: 12px; color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
+.ico { width: 40px; height: 40px; border-radius: 11px; background: var(--tint); display: grid; place-items: center; margin-bottom: 14px; }
+.band.tint .ico { background: var(--bg); }
+.ico svg { width: 21px; height: 21px; fill: none; stroke: var(--cta); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 16px; }
+.doc { font: 400 15.5px/1.7 var(--mono); margin: 10px 0 14px; overflow-wrap: anywhere; }
+.doc s { text-decoration: none; background: var(--ink); color: var(--ink); border-radius: 2px; padding: 0 .15em; user-select: none; }
+.meta { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--soft); }
+.pline { font: 400 15px/1.6 var(--mono); margin: 8px 0; overflow-wrap: anywhere; }
+.pline s { text-decoration: none; background: var(--ink); color: transparent; padding: 0 .15em; }
+.pres { min-height: 1.6em; font-size: 14.5px; margin: 0; color: var(--soft); }
+.pres.bad b { color: #c8321f; }
+@media (prefers-color-scheme: dark) { .pres.bad b { color: #ff8e7c; } }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; margin: 12px 0 16px; }
+.two > div { border: 1px solid var(--rule); border-radius: 12px; padding: 12px; }
+.step { counter-increment: step; }
+.step h3::before { content: counter(step) ". "; color: var(--cta); }
+.steps { counter-reset: step; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; }
+.tabs button { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--rule); background: var(--chip); color: var(--ink); font: 500 14.5px var(--body); cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 40px; }
+.q { padding-block: 16px; border-top: 1px solid var(--rule); }
+.q p { margin: 0; color: var(--soft); }
+.q[hidden] { display: none; }
+footer { border-top: 1px solid var(--rule); padding-block: 26px 40px; color: var(--soft); font-size: 14.5px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px; color: var(--ink); }
 @media (max-width: 900px) {
-  .stage { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-top: 4px; }
-  .moves { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .move:nth-child(3) { border-left: 0; padding-left: 0; }
-  .move:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid3, .demo, .faq { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding-bottom: 110px; }
 }
 @media (max-width: 560px) {
-  .proof, .moves, .faq { grid-template-columns: minmax(0, 1fr); }
-  .move + .move { border-left: 0; padding-left: 0; border-top: 1px solid var(--rule); }
-  .sheet { box-shadow: 0 1px 0 var(--rule), 4px 4px 0 var(--rule); }
+  .grid4, .two { grid-template-columns: minmax(0, 1fr); }
+  .nav { gap: 2px 14px; font-size: 14px; }
+  .ask textarea { font-size: 17px; }
+  .strip ul { font-size: 17px; gap: 8px 20px; }
+  .send { margin-left: 0; }
 }
-@media (prefers-reduced-motion: reduce) { .hbar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
 <body>
 
 <header class="top"><div class="wrap">
-  <a class="logo" href="/pyntra/welcome">Pyntra<i aria-hidden="true"></i></a>
-  <nav class="nav"><a href="#how">What it does</a><a href="#faq">FAQ</a><a href="/pyntra/app/">Open the app</a></nav>
+  <a class="logo" href="/pyntra/welcome"><i aria-hidden="true">P</i>Pyntra</a>
+  <nav class="nav" aria-label="On this page"><a href="#features">Features</a><a href="#how">How it works</a><a href="#free">Why it is free</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" id="openApp" href="/pyntra/app/">Open the app</a>
 </div></header>
 
 <main>
-<div class="wrap stage">
-  <div>
-    <h1>Nobody reads the <button class="hbar" id="heroBar" aria-pressed="false" aria-label="Uncover the hidden word">fine</button> print.</h1>
-    <p class="lead">So Pyntra makes it a game. Uncover the words hidden in today's contract, then find the catch. It takes three minutes. Then do the same with any PDF you were meant to read, right on your device.</p>
-    <div class="actions">
-      <a class="btn cta" href="/pyntra/app/?play=today">Play today's case</a>
-      <a class="btn ghost" href="/pyntra/app/">Open a file</a>
+<div class="hero">
+  <svg class="scene" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--sky1)"/><stop offset="1" stop-color="var(--sky2)"/></linearGradient></defs>
+    <rect width="1440" height="560" fill="url(#sky)"/>
+    <circle cx="1130" cy="150" r="54" fill="var(--sun)"/>
+    <g fill="#fff" opacity=".75"><ellipse cx="220" cy="120" rx="90" ry="22"/><ellipse cx="290" cy="104" rx="60" ry="20"/><ellipse cx="930" cy="90" rx="80" ry="18"/><ellipse cx="1300" cy="230" rx="100" ry="20"/><ellipse cx="560" cy="200" rx="70" ry="16"/></g>
+    <path d="M0 400 L150 250 L270 340 L420 210 L560 350 L700 260 L860 370 L1010 240 L1160 350 L1300 270 L1440 380 L1440 560 L0 560Z" fill="var(--far)"/>
+    <path d="M420 210 L455 245 L432 240 L410 262 L392 238Z M1010 240 L1042 272 L1020 268 L1000 288 L984 266Z M150 250 L178 280 L158 276 L140 294 L126 274Z" fill="#fff" opacity=".8"/>
+    <path d="M0 440 C180 380 330 470 520 430 C700 392 840 470 1010 430 C1180 390 1320 450 1440 420 L1440 560 L0 560Z" fill="var(--mid)"/>
+    <ellipse cx="720" cy="500" rx="330" ry="40" fill="var(--lake)"/>
+    <path d="M0 500 C140 450 300 520 430 560 L0 560Z M1440 480 C1280 440 1120 520 1000 560 L1440 560Z" fill="var(--near)"/>
+    <g fill="var(--leaf)"><path d="M90 500 l22 -70 l22 70z M150 520 l26 -84 l26 84z M230 540 l20 -62 l20 62z M1250 500 l24 -76 l24 76z M1330 480 l26 -86 l26 86z M1180 530 l20 -60 l20 60z"/></g>
+    <g transform="translate(1085 452)"><rect x="-6" y="6" width="74" height="92" rx="6" fill="#dfe6ee" transform="rotate(-9)"/><rect x="6" y="0" width="74" height="92" rx="6" fill="#fff"/><path d="M18 22h50M18 38h50M18 54h34" stroke="#93a1b5" stroke-width="5" stroke-linecap="round"/><rect x="18" y="66" width="40" height="9" rx="2" fill="#14171d"/></g>
+  </svg>
+  <div class="wrap">
+    <h1 class="sr">Pyntra: read, fix, hide and prove any document, free in your browser</h1>
+    <form class="ask" id="ask" action="/pyntra/app/" method="get">
+      <label class="sr" for="askText">What do you want to do with your document?</label>
+      <textarea id="askText" rows="2" maxlength="500" placeholder="What do you want to do with your document?"></textarea>
+      <div class="askrow">
+        <a class="pill" href="/pyntra/app/"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open a file</a>
+        <span class="note">Opens in the app. Your question goes only to the AI you choose there.</span>
+        <button class="send" type="submit" aria-label="Ask in the app"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+      </div>
+    </form>
+    <div class="chips" aria-label="Start with">
+      <a class="pill" href="/pyntra/app/#tool=ask-docs">Ask your documents</a>
+      <a class="pill" href="/pyntra/app/#tool=books">Read a book</a>
+      <a class="pill" href="/pyntra/app/#tool=privacy">See that nothing is uploaded</a>
+      <a class="pill" href="/pyntra/app/#tool=compress">Make a file smaller</a>
+      <a class="pill" href="/pyntra/app/?play=today">Play today's case</a>
     </div>
-    <ul class="house">
-      <li><span>Three minutes, then you're done</span><span>One case a day</span></li>
-      <li><span>Miss up to two days</span><span>Your streak waits</span></li>
-      <li><span>Words read</span><span>Never goes down</span></li>
-      <li><span>Your files</span><span>Stay on your device</span></li>
-    </ul>
-  </div>
-
-  <div class="sheet" aria-label="Today's case">
-    <div class="docmeta"><span id="caseRef">Fictional sample contract</span><span>5 words hidden</span></div>
-    <p class="doctitle" id="caseTitle">Today's case</p>
-    <p class="doc" id="caseText">Your membership renews <s>automatically</s> every twelve months unless you give written <s>notice</s> sixty days before the renewal date.</p>
-    <a class="btn cta" href="/pyntra/app/?play=today">Uncover the words</a>
-    <p class="next">A new case comes out at midnight. Contracts and companies in the cases are fictional, and the game is not legal advice.</p>
   </div>
 </div>
 
-<section class="band" id="proof"><div class="wrap">
-  <h2>A black box is not a redaction</h2>
-  <p class="sub">Many leaked documents had their secrets under a drawn rectangle, with the text still in the file. Pyntra removes the characters, then re-reads the saved file to check. This is a simulated version of that check.</p>
-  <div class="proof">
-    <div class="pcard"><h3>Rectangle on top</h3>
-      <p class="pline">Settlement amount: <s>$4,200,000</s>, payable to the claimant.</p>
-      <p class="pres bad" id="pA"></p></div>
-    <div class="pcard"><h3>Pyntra</h3>
-      <p class="pline">Settlement amount: <em>██████████</em>, payable to the claimant.</p>
-      <p class="pres" id="pB"></p></div>
+<div class="wrap">
+  <div class="strip" id="models">
+    <span>Use any model: on your device, with your own key, or free models where a Pyntra server includes them, from families such as</span>
+    <ul><li>DeepSeek</li><li>Qwen</li><li>Kimi</li><li>Llama</li><li>Mistral</li><li>GPT-OSS</li></ul>
   </div>
-  <p style="margin-top:18px"><button class="btn" id="copyTest" type="button">Run the copy test</button></p>
+</div>
+
+<section class="band" id="features"><div class="wrap">
+  <h2>See Pyntra in action</h2>
+  <p class="sub">Start with a question, or open a file and say what you need it to do. Everything below runs in your browser.</p>
+  <div class="grid4">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Ask, with page numbers</h3><p>Ask one question across many files. Each answer points to the page it came from, so you can check it.</p><a class="more" href="/pyntra/app/#tool=ask-docs">Ask your documents</a></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg></div><h3>Read like a book</h3><p>PDF, EPUB, Word or a scanned book up to 1 GB. Turn pages, highlight, bookmark and take notes, offline.</p><a class="more" href="/pyntra/app/#tool=books">Open the reader</a></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>Hide and prove it</h3><p>Redaction that removes the characters, then re-reads the saved file to check they are gone.</p><a class="more" href="/pyntra/app/">Open a file to redact</a></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4z"/></svg></div><h3>Fix without breaking</h3><p>Edit text, fill and sign, merge, convert and compress PDF, Word, Excel and PowerPoint files.</p><a class="more" href="/pyntra/app/">Open a file</a></div>
+  </div>
+  <div class="demo">
+    <div class="card" aria-label="Today's case">
+      <div class="meta"><span id="caseRef">Fictional sample contract</span><span>5 words hidden</span></div>
+      <h3 id="caseTitle" style="margin-top:8px">Today's case</h3>
+      <p class="doc" id="caseText">Your membership renews <s>automatically</s> every twelve months unless you give written <s>notice</s> sixty days before the renewal date.</p>
+      <a class="btn cta" href="/pyntra/app/?play=today">Uncover the words</a>
+      <p style="margin-top:12px;font-size:13.5px">One case a day, three minutes. The contracts are fictional and the game is not legal advice.</p>
+    </div>
+    <div class="card">
+      <h3>A black box is not a redaction</h3>
+      <p>Many leaked documents had their secrets under a drawn rectangle, with the text still in the file. This is a simulated copy test.</p>
+      <div class="two">
+        <div><strong>Rectangle on top</strong><p class="pline">Settlement amount: <s>$4,200,000</s></p><p class="pres bad" id="pA"></p></div>
+        <div><strong>Pyntra</strong><p class="pline">Settlement amount: <em>██████████</em></p><p class="pres" id="pB"></p></div>
+      </div>
+      <button class="btn ghost" id="copyTest" type="button">Run the copy test</button>
+    </div>
+  </div>
 </div></section>
 
-<section class="band" id="how"><div class="wrap">
-  <h2>Four things to do with a document</h2>
-  <p class="sub">Open a PDF, Word, Excel or PowerPoint file and start from what you need it to do. Everything runs in your browser.</p>
-  <div class="moves">
-    <div class="move"><h3>Read</h3><p>Understand it and remember it.</p><ul><li>Blackout on your own file</li><li>Find the catch</li><li>Ask with page citations</li><li>OCR, tables and read aloud</li></ul></div>
-    <div class="move"><h3>Fix</h3><p>Change it without breaking it.</p><ul><li>Edit text</li><li>Fill and sign</li><li>Merge and reorder</li><li>Convert and compress</li></ul></div>
-    <div class="move"><h3>Hide</h3><p>Remove what others must not see.</p><ul><li>True redaction</li><li>PII scan</li><li>Password protect</li></ul></div>
-    <div class="move"><h3>Prove</h3><p>Show the work was done properly.</p><ul><li>Redaction check</li><li>Accessibility report</li><li>Version compare</li></ul></div>
+<section class="band tint" id="how"><div class="wrap">
+  <h2>From file to finished</h2>
+  <p class="sub">Three steps, and the file never leaves your device.</p>
+  <div class="grid3 steps">
+    <div class="card step"><h3>Open a file</h3><p>Choose a PDF, Word, Excel, PowerPoint or book file. It is read in your browser; nothing is uploaded, and no account is needed.</p></div>
+    <div class="card step"><h3>Say what you need</h3><p>Pick a tool or type what you want. If you ask an AI, you choose which one: a model on your device, your own key, or the one a server includes.</p></div>
+    <div class="card step"><h3>Check and save</h3><p>See what changed, run the check that proves it, and save the file. There is no watermark on what you save.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap">
-  <h2>Questions</h2>
-  <div class="faq">
-    <div><h3>Is Pyntra free?</h3><p>Yes. No account, no ads and no watermark on your output.</p></div>
-    <div><h3>Are my files uploaded?</h3><p>No. Files are processed in your browser and stay on your device. Real-time collaboration is end-to-end encrypted.</p></div>
-    <div><h3>Can I play Blackout on my own document?</h3><p>Yes. Open the file, then choose Smart Tools, Read, Play. Each passage hides its most specific words.</p></div>
-    <div><h3>Can I edit Word, Excel and PowerPoint?</h3><p>Yes. They open in their own editors, and you can convert to and from PDF.</p></div>
-    <div><h3>Does it work offline?</h3><p>Yes. Install it as an app and it keeps working without a connection.</p></div>
-    <div><h3>Is the catch finder legal advice?</h3><p>No. It points out common clause patterns worth a second look and quotes the sentence so you can judge it.</p></div>
+<section class="band" id="free"><div class="wrap">
+  <h2>How Pyntra stays free</h2>
+  <p class="sub">The tools cost almost nothing to run, because your device does the work.</p>
+  <div class="grid3">
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div><h3>Your device does the work</h3><p>Editing, converting, redacting and reading all run in your browser, so there is no server bill for each file, and no reason to keep your files.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Free models only</h3><p>Where a Pyntra server includes AI, it calls only models that cost nothing, and tries another when one is busy. Your own key or an on-device model always works too.</p></div>
+    <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/></svg></div><h3>One sponsor line, at most</h3><p>A server that includes AI may show one labelled line above the chat box, which you can close. It is never in an answer, and a sponsor never sees your chats or files.</p></div>
+  </div>
+</div></section>
+
+<section class="band tint" id="faq"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <div class="tabs" role="group" aria-label="Show questions about">
+    <button type="button" data-cat="all" aria-pressed="true">All</button>
+    <button type="button" data-cat="limits" aria-pressed="false">Limits</button>
+    <button type="button" data-cat="privacy" aria-pressed="false">Files and privacy</button>
+    <button type="button" data-cat="ai" aria-pressed="false">AI</button>
+  </div>
+  <div class="faq" id="faqList">
+    <div class="q" data-cat="limits"><h3>Is Pyntra free?</h3><p>Yes. The tools are free to use, with no account and no watermark on what you save.</p></div>
+    <div class="q" data-cat="limits"><h3>Do I need an account?</h3><p>No, not for the tools. Signing in is only for the AI and the organisation features that a Pyntra server may include.</p></div>
+    <div class="q" data-cat="limits"><h3>How large a file can I open?</h3><p>The book reader takes a PDF or EPUB up to 1 GB, and other kinds of file up to 150 MB. Beyond that, the limit is the memory of your device.</p></div>
+    <div class="q" data-cat="limits"><h3>Can I read a scanned book?</h3><p>Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. Its words cannot be searched or read aloud.</p></div>
+    <div class="q" data-cat="privacy"><h3>Are my files uploaded?</h3><p>No. Files are opened and changed in your browser and stay on your device. Real-time collaboration is end-to-end encrypted.</p></div>
+    <div class="q" data-cat="privacy"><h3>Does it work offline?</h3><p>Yes. Install it as an app and it keeps working without a connection.</p></div>
+    <div class="q" data-cat="privacy"><h3>Can I edit Word, Excel and PowerPoint?</h3><p>Yes. They open in their own editors, and you can convert to and from PDF.</p></div>
+    <div class="q" data-cat="ai"><h3>Which AI models can I use?</h3><p>Any you choose: a model that runs on your device, a model on your own computer, or a hosted model with your own key. Where a Pyntra server includes AI, it calls free models only and tries another when one is busy.</p></div>
+    <div class="q" data-cat="ai"><h3>Who sees what I ask an AI?</h3><p>That depends on the model you choose. A model on your device sends nothing anywhere. With your own key, the provider you chose sees the question. With included AI, the Pyntra server passes the question to a hosted model and keeps no copy. Do not paste secrets.</p></div>
+    <div class="q" data-cat="ai"><h3>Is there advertising?</h3><p>There are no ads in the tools, in your files or in any answer. A Pyntra server that includes AI may show one labelled sponsor line above the chat box, which you can close. A sponsor never sees your chats or your files.</p></div>
+    <div class="q" data-cat="ai"><h3>Is the catch finder legal advice?</h3><p>No. It points out common clause patterns worth a second look and quotes the sentence so you can judge it.</p></div>
   </div>
 </div></section>
 </main>
 
 <footer><div class="wrap">
-  <nav><a href="/pyntra/app/">Open the app</a><a href="/pyntra/guides">Guides</a><a href="/pyntra/about">About</a><a href="/pyntra/contact">Contact</a><a href="/pyntra/privacy">Privacy</a><a href="/pyntra/terms">Terms</a></nav>
+  <nav><a href="/pyntra/app/">Open the app</a><a href="/pyntra/tools">All tools</a><a href="/pyntra/guides">Guides</a><a href="/pyntra/about">About</a><a href="/pyntra/contact">Contact</a><a href="/pyntra/privacy">Privacy</a><a href="/pyntra/terms">Terms</a></nav>
   © 2026 Pyntra · Private, in your browser · Your files stay on your device.
 </div></footer>
 
@@ -281,12 +439,26 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: 8px; 
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
-  $('heroBar').addEventListener('click', function () {
-    var b = $('heroBar'); b.setAttribute('aria-pressed', String(b.getAttribute('aria-pressed') !== 'true'));
+  // The question is carried to the app after a "#", which a browser never sends to a server.
+  $('ask').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var text = $('askText').value.replace(/\s+/g, ' ').trim().slice(0, 500);
+    window.location.href = $('openApp').getAttribute('href') + (text ? '#ask=' + encodeURIComponent(text) : '');
+  });
+  $('askText').addEventListener('keydown', function (ev) {
+    if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); $('ask').requestSubmit(); }
   });
   $('copyTest').addEventListener('click', function () {
     $('pA').innerHTML = 'Recovered: <b>$4,200,000</b>';
     $('pB').textContent = 'Recovered: nothing. The characters are gone from the file.';
+  });
+  var tabs = document.querySelectorAll('.tabs button');
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      var cat = tab.getAttribute('data-cat');
+      tabs.forEach(function (t) { t.setAttribute('aria-pressed', String(t === tab)); });
+      document.querySelectorAll('#faqList .q').forEach(function (q) { q.hidden = cat !== 'all' && q.getAttribute('data-cat') !== cat; });
+    });
   });
   // Today's case, from the same library the app plays (injected at build time).
   try {
