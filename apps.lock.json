@@ -4,5 +4,5 @@
   "gridstorm": { "repo": "https://github.com/novaai0401-ui/grid-data.git",         "commit": "976d93823b66b617769744a6a2461ebe44b62acb" },
   "analytics": { "repo": "https://github.com/novaai0401-ui/analytics-builder.git", "commit": "2b81d98685af4259f240f6d7d69b065d9569ad19" },
   "dataflow":  { "repo": "https://github.com/novaai0401-ui/dataflow.git",          "commit": "de196bad6c26856338d6e2bd7accc249a028e3fe" },
-  "pyntra":    { "repo": "https://github.com/novaai0401-ui/tekivex.git",           "commit": "9c260e9331e6a72b916f62ab52fcc727bf83a2a3", "branch": "pyntra-build" }
+  "pyntra":    { "repo": "https://github.com/novaai0401-ui/tekivex.git",           "commit": "b440dc2d27452d085946b55806e49060b7fde24b", "branch": "pyntra-build" }
 }
