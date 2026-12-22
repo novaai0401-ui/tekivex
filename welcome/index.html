@@ -140,7 +140,7 @@
       "name": "Can I read a scanned book?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. Its words cannot be searched or read aloud."
+        "text": "Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. English and Hindi words on it can be found, highlighted and read aloud once the page has been read on your device."
       }
     },
     {
@@ -288,6 +288,8 @@ h3 { font-size: 18px; margin: 0 0 6px; }
 .q { padding-block: 16px; border-top: 1px solid var(--rule); }
 .q p { margin: 0; color: var(--soft); }
 .q[hidden] { display: none; }
+.tell { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.addr { font-weight: 600; overflow-wrap: anywhere; }
 footer { border-top: 1px solid var(--rule); padding-block: 26px 40px; color: var(--soft); font-size: 14.5px; }
 footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px; color: var(--ink); }
 @media (max-width: 900px) {
@@ -309,7 +311,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
 
 <header class="top"><div class="wrap">
   <a class="logo" href="/pyntra/welcome"><i aria-hidden="true">P</i>Pyntra</a>
-  <nav class="nav" aria-label="On this page"><a href="#features">Features</a><a href="#how">How it works</a><a href="#free">Why it is free</a><a href="#faq">FAQ</a></nav>
+  <nav class="nav" aria-label="On this page"><a href="#features">Features</a><a href="#how">How it works</a><a href="#free">Why it is free</a><a href="#faq">FAQ</a><a href="#feedback">Feedback</a></nav>
   <a class="btn" id="openApp" href="/pyntra/app/">Open the app</a>
 </div></header>
 
@@ -340,6 +342,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
       </div>
     </form>
     <div class="chips" aria-label="Start with">
+      <a class="pill" href="/pyntra/app/#tool=inspect">See what your PDF is hiding</a>
       <a class="pill" href="/pyntra/app/#tool=ask-docs">Ask your documents</a>
       <a class="pill" href="/pyntra/app/#tool=books">Read a book</a>
       <a class="pill" href="/pyntra/app/#tool=privacy">See that nothing is uploaded</a>
@@ -417,7 +420,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
     <div class="q" data-cat="limits"><h3>Is Pyntra free?</h3><p>Yes. The tools are free to use, with no account and no watermark on what you save.</p></div>
     <div class="q" data-cat="limits"><h3>Do I need an account?</h3><p>No, not for the tools. Signing in is only for the AI and the organisation features that a Pyntra server may include.</p></div>
     <div class="q" data-cat="limits"><h3>How large a file can I open?</h3><p>The book reader takes a PDF or EPUB up to 1 GB, and other kinds of file up to 150 MB. Beyond that, the limit is the memory of your device.</p></div>
-    <div class="q" data-cat="limits"><h3>Can I read a scanned book?</h3><p>Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. Its words cannot be searched or read aloud.</p></div>
+    <div class="q" data-cat="limits"><h3>Can I read a scanned book?</h3><p>Yes. Each scanned page is shown as a picture of the page, which you can enlarge, bookmark and add notes to. English and Hindi words on it can be found, highlighted and read aloud once the page has been read on your device.</p></div>
     <div class="q" data-cat="privacy"><h3>Are my files uploaded?</h3><p>No. Files are opened and changed in your browser and stay on your device. Real-time collaboration is end-to-end encrypted.</p></div>
     <div class="q" data-cat="privacy"><h3>Does it work offline?</h3><p>Yes. Install it as an app and it keeps working without a connection.</p></div>
     <div class="q" data-cat="privacy"><h3>Can I edit Word, Excel and PowerPoint?</h3><p>Yes. They open in their own editors, and you can convert to and from PDF.</p></div>
@@ -425,6 +428,17 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
     <div class="q" data-cat="ai"><h3>Who sees what I ask an AI?</h3><p>That depends on the model you choose. A model on your device sends nothing anywhere. With your own key, the provider you chose sees the question. With included AI, the Pyntra server passes the question to a hosted model and keeps no copy. Do not paste secrets.</p></div>
     <div class="q" data-cat="ai"><h3>Is there advertising?</h3><p>There are no ads in the tools, in your files or in any answer. A Pyntra server that includes AI may show one labelled sponsor line above the chat box, which you can close. A sponsor never sees your chats or your files.</p></div>
     <div class="q" data-cat="ai"><h3>Is the catch finder legal advice?</h3><p>No. It points out common clause patterns worth a second look and quotes the sentence so you can judge it.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="feedback"><div class="wrap">
+  <h2>Tell us what you think</h2>
+  <p class="sub">What was unclear, what broke, and would you use it at work? We read every message.</p>
+  <div class="tell">
+    <a class="btn cta" href="mailto:novaai0401@gmail.com?subject=Feedback%20on%20Pyntra&amp;body=Was%20it%20clear%20what%20to%20do%3F%0A%0A%0AWhat%20went%20wrong%2C%20or%20was%20missing%3F%0A%0A%0AWould%20you%20use%20this%20at%20work%3F%20What%20for%3F%0A%0A">Write to us</a>
+    <span class="addr" id="addr">novaai0401@gmail.com</span>
+    <button class="btn ghost" type="button" id="copyAddr">Copy address</button>
+    <span class="note" id="copied" role="status"></span>
   </div>
 </div></section>
 </main>
@@ -451,6 +465,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
   $('copyTest').addEventListener('click', function () {
     $('pA').innerHTML = 'Recovered: <b>$4,200,000</b>';
     $('pB').textContent = 'Recovered: nothing. The characters are gone from the file.';
+  });
+  // Many people have no mail program set up, so the address can be copied instead.
+  $('copyAddr').addEventListener('click', function () {
+    var select = function () {
+      var r = document.createRange(); r.selectNodeContents($('addr'));
+      var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r);
+      $('copied').textContent = 'Selected. Copy it from here.';
+    };
+    if (!navigator.clipboard) { select(); return; }
+    navigator.clipboard.writeText($('addr').textContent).then(function () { $('copied').textContent = 'Copied.'; }, select);
   });
   var tabs = document.querySelectorAll('.tabs button');
   tabs.forEach(function (tab) {
