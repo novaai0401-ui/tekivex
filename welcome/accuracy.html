@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>How good is the leak check? Pyntra</title>
+  <meta name="description" content="What Pyntra’s PDF leak check found and missed on 452 test files, and what it does not look for." />
+  <link rel="canonical" href="https://www.tekivex.com/pyntra/accuracy" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#2e5bff" />
+  <style>
+    :root { color-scheme: light dark; } * { box-sizing: border-box; }
+    body { margin: 0; font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; color: #1e293b; background: #f8fafc; }
+    @media (prefers-color-scheme: dark) { body { color: #e2e8f0; background: #0b1120; } a { color: #7da2ff; } .wrap { background: #0f172a; } }
+    .wrap { max-width: 820px; margin: 0 auto; padding: 32px 22px 72px; background: #fff; }
+    header nav { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 14px 0; border-bottom: 1px solid #e2e8f033; }
+    header nav a { text-decoration: none; color: #2e5bff; font-weight: 600; }
+    header .brand { font-weight: 800; font-size: 18px; margin-right: auto; color: inherit; }
+    h1 { font-size: 30px; margin: 28px 0 8px; } h2 { font-size: 20px; margin: 30px 0 8px; }
+    a { color: #2e5bff; } ul { padding-left: 20px; }
+    .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; font-size: 15px; } th, td { text-align: left; padding: 7px 14px 7px 0; border-bottom: 1px solid #94a3b855; vertical-align: top; } td + td, th + th { font-variant-numeric: tabular-nums; }
+    footer { border-top: 1px solid #e2e8f033; margin-top: 40px; padding-top: 18px; color: #64748b; font-size: 14px; }
+    footer a { color: inherit; margin-right: 14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header><nav>
+      <a class="brand" href="/pyntra/welcome">Pyntra</a>
+      <a href="/pyntra/app/">Open app</a>
+      <a href="/pyntra/contact">Contact</a>
+      <a href="/pyntra/privacy">Privacy</a>
+      <a href="/pyntra/terms">Terms</a>
+    </nav></header>
+
+    <h1>How good is the leak check?</h1>
+    <p>We measured it and publish what it missed as well as what it found. Measured on 23 December 2026.</p>
+
+    <h2>What it does not find</h2>
+    <ul>
+      <li><strong>Names and street addresses.</strong> It does not look for them.</li>
+      <li><strong>Words in pictures and scans.</strong> It says which pages are pictures, but does not read them.</li>
+      <li><strong>Words hidden behind a photo.</strong> We tried 4 files and it missed all 4.</li>
+      <li><strong>Anything past page 200,</strong> and any page that takes over 20 seconds to draw. It says so when that happens.</li>
+    </ul>
+    <p>So “Nothing found” does not mean a file is safe. For papers that matter, have a person look as well.</p>
+
+    <h2>Files made by other people</h2>
+    <p>279 PDFs from other public software projects, which the check had not seen before. Other people’s software told us what was
+      really in each one. A few faults showed up on this first run and were then fixed, so both runs are shown.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>What was in the file</th><th>Files with it</th><th>Found, first run</th><th>Found, now</th></tr>
+        <tr><td>Earlier versions</td><td>73</td><td>72</td><td>73</td></tr>
+        <tr><td>Author’s name</td><td>20</td><td>20</td><td>20</td></tr>
+        <tr><td>Comments</td><td>12</td><td>12</td><td>12</td></tr>
+        <tr><td>Attached files</td><td>2</td><td>2</td><td>2</td></tr>
+        <tr><td>Scripts</td><td>1</td><td>1</td><td>1</td></tr>
+        <tr><td>Email address</td><td>23</td><td>9</td><td>23</td></tr>
+      </table>
+    </div>
+    <ul>
+      <li>No false alarms on the first run for any row in this table.</li>
+      <li>The 14 missed email addresses were inside signature boxes and form fields. Those are now read.</li>
+      <li>On the first run 2 files had a row of digits, 0123456789, taken for a phone number, and 2 files that contain themselves did not finish. All four are fixed.</li>
+      <li>11 files were reported as having words you cannot see. We looked at examples of each kind and all were right.</li>
+    </ul>
+
+    <h2>Files we made</h2>
+    <p>173 made-up files with known contents, written with other people’s PDF software. We corrected the check while using
+      these, so <strong>expect real files to do worse than this table</strong>.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>What was in the file</th><th>Files with it</th><th>Found</th></tr>
+        <tr><td>Words under a dark box</td><td>10</td><td>10</td></tr>
+        <tr><td>Words you cannot see: white, tiny, very pale, off the page, under a white box</td><td>26</td><td>26</td></tr>
+        <tr><td>Words hidden behind a photo</td><td>4</td><td>0</td></tr>
+        <tr><td>Orders to an AI, hidden or in plain sight</td><td>10</td><td>10</td></tr>
+        <tr><td>Hidden text with personal details in it</td><td>3</td><td>3</td></tr>
+        <tr><td>Aadhaar number</td><td>12</td><td>12</td></tr>
+        <tr><td>PAN</td><td>7</td><td>7</td></tr>
+        <tr><td>GSTIN</td><td>4</td><td>4</td></tr>
+        <tr><td>Voter ID</td><td>3</td><td>3</td></tr>
+        <tr><td>Indian passport number</td><td>3</td><td>3</td></tr>
+        <tr><td>Bank account number</td><td>5</td><td>5</td></tr>
+        <tr><td>UPI address</td><td>4</td><td>4</td></tr>
+        <tr><td>Phone number</td><td>10</td><td>10</td></tr>
+        <tr><td>Email address</td><td>5</td><td>5</td></tr>
+        <tr><td>Earlier versions</td><td>6</td><td>6</td></tr>
+        <tr><td>Comments</td><td>5</td><td>5</td></tr>
+        <tr><td>Attached files</td><td>4</td><td>4</td></tr>
+        <tr><td>Author’s name</td><td>4</td><td>4</td></tr>
+        <tr><td>Scripts</td><td>3</td><td>3</td></tr>
+      </table>
+    </div>
+    <p>49 files had nothing wrong. One was wrongly flagged: a table of long numbers was taken for a phone number.</p>
+
+    <h2>What it was adjusted on</h2>
+    <p>A further 351 public files were used to find and fix faults. After the fixes: all of the earlier versions (35), comments (16),
+      scripts (9) and attached files (6) were found, and 69 of 70 author names. It wrongly reported comments in 2 files.
+      Of 23 files it said had hidden words, at least 6 were wrong, mostly specks and the invisible text of old scans.</p>
+
+    <h2>What we have not measured</h2>
+    <ul>
+      <li>Real Indian legal papers. Every Indian number above is made up. This is the biggest gap.</li>
+      <li>How often a hidden word is missed in files made by other people: nobody has labelled those.</li>
+      <li>Indian languages.</li>
+    </ul>
+    <p>Found something it missed? <a href="/pyntra/contact">Tell us</a>, without sending the file.</p>
+
+    <p style="margin-top:26px"><a href="/pyntra/app/#tool=inspect">Check a PDF →</a></p>
+
+    <footer>
+      <a href="/pyntra/welcome">Home</a>
+      <a href="/pyntra/about">About</a>
+      <a href="/pyntra/contact">Contact</a>
+      <a href="/pyntra/terms">Terms</a>
+      <a href="/pyntra/privacy">Privacy</a>
+      <div style="margin-top:8px">© 2026 Pyntra. All rights reserved.</div>
+    </footer>
+  </div>
+</body>
+</html>
