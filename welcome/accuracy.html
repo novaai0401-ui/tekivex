@@ -39,7 +39,8 @@
     <h2>What it does not find</h2>
     <ul>
       <li><strong>Many names and street addresses.</strong> It suggests what looks like one, for you to tick. The numbers are below.</li>
-      <li><strong>Words in pictures and scans.</strong> It says which pages are pictures, but does not read them.</li>
+      <li><strong>Some words in scans.</strong> It reads printed English and Hindi and makes mistakes. It does not read handwriting, other languages or small pictures.
+        In a long scan it stops after 25 pages or 45 seconds, says so, and offers to read the rest.</li>
       <li><strong>Words hidden behind a photo.</strong> We tried 4 files and it missed all 4.</li>
       <li><strong>Anything past page 200,</strong> and any page that takes over 20 seconds to draw. It says so when that happens.</li>
     </ul>
@@ -99,6 +100,29 @@
     <p>A further 351 public files were used to find and fix faults. After the fixes: all of the earlier versions (35), comments (16),
       scripts (9) and attached files (6) were found, and 69 of 70 author names. It wrongly reported comments in 2 files.
       Of 23 files it said had hidden words, at least 6 were wrong, mostly specks and the invisible text of old scans.</p>
+
+    <h2>Scans</h2>
+    <p>108 scans we made from invented papers: a third sharp, a third poor, a third rough, some lying on their side. This set was used once, after all changes.
+      The kinds of faults in it were known to us, so <strong>expect real scans to do worse</strong>.</p>
+    <div class="scroll">
+      <table>
+        <tr><th>What was in the scan</th><th>Files with it</th><th>Found</th></tr>
+        <tr><td>Aadhaar number</td><td>21</td><td>20</td></tr>
+        <tr><td>PAN</td><td>12</td><td>11</td></tr>
+        <tr><td>Bank account number</td><td>12</td><td>12</td></tr>
+        <tr><td>Phone number</td><td>12</td><td>12</td></tr>
+        <tr><td>Email address</td><td>12</td><td>11</td></tr>
+        <tr><td>Words under a dark box laid on the scan</td><td>10</td><td>10</td></tr>
+        <tr><td>Words showing through a thin marker</td><td>6</td><td>6</td></tr>
+        <tr><td>Words under a white box</td><td>4</td><td>4</td></tr>
+        <tr><td>A signature under a dark box</td><td>3</td><td>3</td></tr>
+      </table>
+    </div>
+    <p>Of 16 scans with nothing wrong, none was wrongly flagged. In 3 scans a bank account number was also called a card number. In scans of our legal papers it suggested 251 of 300
+      names (84%), and 77 of 104 (74%) on the rough ones. We have not tested Hindi scans or real court papers.</p>
+    <p>89 of the scans were cleaned with everything ticked. We took the pictures out of the copies and read them with another program: none of what was blacked out could be read.
+      In earlier versions this was not so: <strong>on a scan, a black-out could leave the picture under the box whole.</strong> If you blacked out a scan with Pyntra
+      in 2026, check that file again.</p>
 
     <h2>Names and addresses</h2>
     <p>The check suggests what looks like a name or a street address. You tick the ones to black out; none is ticked for you.</p>
