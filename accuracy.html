@@ -34,11 +34,11 @@
     </nav></header>
 
     <h1>How good is the leak check?</h1>
-    <p>We measured it and publish what it missed as well as what it found. Measured on 23 December 2026.</p>
+    <p>We measured it and publish what it missed as well as what it found. Measured on 23 and 24 December 2026.</p>
 
     <h2>What it does not find</h2>
     <ul>
-      <li><strong>Names and street addresses.</strong> It does not look for them.</li>
+      <li><strong>Many names and street addresses.</strong> It suggests what looks like one, for you to tick. The numbers are below.</li>
       <li><strong>Words in pictures and scans.</strong> It says which pages are pictures, but does not read them.</li>
       <li><strong>Words hidden behind a photo.</strong> We tried 4 files and it missed all 4.</li>
       <li><strong>Anything past page 200,</strong> and any page that takes over 20 seconds to draw. It says so when that happens.</li>
@@ -99,6 +99,21 @@
     <p>A further 351 public files were used to find and fix faults. After the fixes: all of the earlier versions (35), comments (16),
       scripts (9) and attached files (6) were found, and 69 of 70 author names. It wrongly reported comments in 2 files.
       Of 23 files it said had hidden words, at least 6 were wrong, mostly specks and the invisible text of old scans.</p>
+
+    <h2>Names and addresses</h2>
+    <p>The check suggests what looks like a name or a street address. You tick the ones to black out; none is ticked for you.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Text</th><th>Names in it</th><th>Suggested</th></tr></thead>
+      <tbody>
+        <tr><td>Emails, reviews and news written by others</td><td>343</td><td>195 (57%)</td></tr>
+        <tr><td>The same, full names only</td><td>162</td><td>110 (68%)</td></tr>
+        <tr><td>Indian legal papers we wrote, first try</td><td>300</td><td>229 (76%)</td></tr>
+      </tbody>
+    </table></div>
+    <p>So it misses about four names in ten in ordinary writing. In the papers we wrote it suggested 44 of 50 addresses. It does better where a paper
+      says who someone is (“Mr.”, “son of”, “residing at”). It suggests no names written in Hindi or other Indian scripts; you can type those in yourself.</p>
+    <p>What you tick is searched for again in the finished copy. In 50 papers we made, nothing of a ticked name was left. Of 46 awkward files by others,
+      33 were saved and 13 were refused because something could not be taken out cleanly.</p>
 
     <h2>Clean copies</h2>
     <p>We cleaned 275 of these files and opened the copies with other people’s software. No comment, attached file, script, property
