@@ -48,8 +48,10 @@
 ## Privacy & compliance
 - 100% client-side editing. No file upload, no account — your documents, photos
   and videos never leave your device.
-- Optional, anonymous usage analytics (Google Analytics) and advertising may be
-  used on the site; neither ever receives your file contents. See /privacy.
+- When a leak check ends, one word for its answer is added to a weekly total
+  (no file, name or identifier). It can be switched off beside the check.
+- No Google Analytics or other outside analytics, and no advertising cookies.
+  See /privacy.
 - Optional AI features send only the short text you choose (e.g. a script topic),
   never your files. See /privacy for details.
 - Original file bytes are preserved (incremental update) — files can't be corrupted.

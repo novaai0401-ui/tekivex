@@ -4,20 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
 
-  <!-- Google Analytics 4 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-TD7KKNN1PQ"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-TD7KKNN1PQ');
-  </script>
-
   <!-- Search-engine verification -->
   <meta name="msvalidate.01" content="15ACD6CF5E1FCB9BA9E115BA8C0B6BD8" />
   <meta name="google-site-verification" content="iJGXqeB5Lxtpbl6GP-wcDDNHViHyKCE7WTeu08E4F7Y" />
 
-  <title>Pyntra — Read, fix, hide and prove any document, free in your browser</title>
+  <title>Is your PDF leaking? Check it free, nothing uploaded | Pyntra</title>
   <meta name="description" content="Pyntra is a free, private tool that runs 100% in your browser. Edit PDFs, Word, Excel &amp; PowerPoint, truly redact and sign, convert and compress files, scan documents, fill &amp; create PDF forms, password-protect PDFs, and co-edit in real time. No account, no upload — your files never leave your device." />
   <meta name="keywords" content="Pyntra, Pyntra app, Pyntra editor, free pdf editor, edit pdf online, pdf to word, edit word excel powerpoint online, convert heic to jpg, compress pdf, document scanner, pdf form filler, pdf form builder, password protect pdf, remove pdf password, real-time document collaboration, private no-upload editor, browser document studio, offline pdf editor pwa" />
   <meta name="application-name" content="Pyntra" />
@@ -111,6 +102,14 @@
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What does the check not find?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Names and street addresses, words inside pictures and scans, and text hidden behind a photo. It says so under every answer, and “Nothing found” does not mean the file is safe. What it found and missed in testing is published."
+      }
+    },
     {
       "@type": "Question",
       "name": "Is Pyntra free?",
@@ -304,6 +303,16 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
   .strip ul { font-size: 17px; gap: 8px 20px; }
   .send { margin-left: 0; }
 }
+.hero .wrap { padding-top: 44px; }
+.ask { border-top: 1px solid var(--rule); border-radius: 26px; }
+#features .ask { margin: 0 auto 26px; box-shadow: none; }
+h1.big { font-size: clamp(34px, 6.4vw, 60px); line-height: 1.05; letter-spacing: -.03em; text-align: center; margin: 0 0 10px; }
+.lede { text-align: center; max-width: 620px; margin: 0 auto 20px; font-size: 18px; }
+.drop { text-align: center; border: 2px dashed var(--cta); }
+.drop.over { border-style: solid; }
+.drop p { margin: 12px 0 0; }
+.drop p.bad { color: #c0262d; font-weight: 700; }
+@media (max-width: 560px) { .hero .wrap { padding-top: 26px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -311,7 +320,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
 
 <header class="top"><div class="wrap">
   <a class="logo" href="/pyntra/welcome"><i aria-hidden="true">P</i>Pyntra</a>
-  <nav class="nav" aria-label="On this page"><a href="#features">Features</a><a href="#how">How it works</a><a href="#free">Why it is free</a><a href="#faq">FAQ</a><a href="#feedback">Feedback</a></nav>
+  <nav class="nav" aria-label="On this page"><a href="#how">How it works</a><a href="/pyntra/fix-it-for-me">Fix it for me</a><a href="#features">More tools</a><a href="#free">Why it is free</a><a href="#faq">FAQ</a><a href="#feedback">Feedback</a></nav>
   <a class="btn" id="openApp" href="/pyntra/app/">Open the app</a>
 </div></header>
 
@@ -331,18 +340,17 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
     <g transform="translate(1085 452)"><rect x="-6" y="6" width="74" height="92" rx="6" fill="#dfe6ee" transform="rotate(-9)"/><rect x="6" y="0" width="74" height="92" rx="6" fill="#fff"/><path d="M18 22h50M18 38h50M18 54h34" stroke="#93a1b5" stroke-width="5" stroke-linecap="round"/><rect x="18" y="66" width="40" height="9" rx="2" fill="#14171d"/></g>
   </svg>
   <div class="wrap">
-    <h1 class="sr">Pyntra: read, fix, hide and prove any document, free in your browser</h1>
-    <form class="ask" id="ask" action="/pyntra/app/" method="get">
-      <label class="sr" for="askText">What do you want to do with your document?</label>
-      <textarea id="askText" rows="2" maxlength="500" placeholder="What do you want to do with your document?"></textarea>
-      <div class="askrow">
-        <a class="pill" href="/pyntra/app/"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open a file</a>
-        <span class="note">Opens in the app. Your question goes only to the AI you choose there.</span>
-        <button class="send" type="submit" aria-label="Ask in the app"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
-      </div>
-    </form>
+    <h1 class="big">Is your PDF leaking?</h1>
+    <p class="lede">See the words under black boxes, the comments, the old versions and the author’s name that go out with a file. Then save a clean copy.</p>
+    <div class="ask drop" id="drop">
+      <input class="sr" type="file" id="pick" accept="application/pdf,.pdf" tabindex="-1" aria-hidden="true">
+      <a class="btn cta" id="choose" href="/pyntra/app/#tool=inspect">Choose a PDF to check</a>
+      <p>or drop it here. It opens in the app on this device and is not uploaded.</p>
+      <p class="sr" id="dropSay" role="status"></p>
+    </div>
     <div class="chips" aria-label="Start with">
-      <a class="pill" href="/pyntra/app/#tool=inspect">See what your PDF is hiding</a>
+      <a class="pill" href="/pyntra/fix-it-for-me">Have a person do it</a>
+      <a class="pill" href="/pyntra/accuracy">What it finds and misses</a>
       <a class="pill" href="/pyntra/app/#tool=ask-docs">Ask your documents</a>
       <a class="pill" href="/pyntra/app/#tool=books">Read a book</a>
       <a class="pill" href="/pyntra/app/#tool=privacy">See that nothing is uploaded</a>
@@ -359,9 +367,28 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
   </div>
 </div>
 
+<section class="band tint" id="how"><div class="wrap">
+  <h2>From file to finished</h2>
+  <p class="sub">Three steps, and the file never leaves your device.</p>
+  <div class="grid3 steps">
+    <div class="card step"><h3>Give it a PDF</h3><p>It is read in your browser. Nothing is uploaded, and no account is needed.</p></div>
+    <div class="card step"><h3>Read the answer</h3><p>Leaking, check this, or nothing found, with the pages. It also says what it did not check: names, street addresses and words in scans.</p></div>
+    <div class="card step"><h3>Save a clean copy</h3><p>What was found is taken out and the copy is checked again. You can keep a record of what was removed, without repeating it.</p></div>
+  </div>
+</div></section>
+
 <section class="band" id="features"><div class="wrap">
-  <h2>See Pyntra in action</h2>
-  <p class="sub">Start with a question, or open a file and say what you need it to do. Everything below runs in your browser.</p>
+  <h2>More tools</h2>
+  <p class="sub">Ask a question, or open a file and say what you need it to do. The tools run in your browser.</p>
+    <form class="ask" id="ask" action="/pyntra/app/" method="get">
+      <label class="sr" for="askText">What do you want to do with your document?</label>
+      <textarea id="askText" rows="2" maxlength="500" placeholder="What do you want to do with your document?"></textarea>
+      <div class="askrow">
+        <a class="pill" href="/pyntra/app/"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open a file</a>
+        <span class="note">Opens in the app. Your question goes only to the AI you choose there.</span>
+        <button class="send" type="submit" aria-label="Ask in the app"><svg viewBox="0 0 24 24"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
+      </div>
+    </form>
   <div class="grid4">
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></div><h3>Ask, with page numbers</h3><p>Ask one question across many files. Each answer points to the page it came from, so you can check it.</p><a class="more" href="/pyntra/app/#tool=ask-docs">Ask your documents</a></div>
     <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21a2 2 0 0 1 2-2h13"/></svg></div><h3>Read like a book</h3><p>PDF, EPUB, Word or a scanned book up to 1 GB. Turn pages, highlight, bookmark and take notes, offline.</p><a class="more" href="/pyntra/app/#tool=books">Open the reader</a></div>
@@ -388,16 +415,6 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
   </div>
 </div></section>
 
-<section class="band tint" id="how"><div class="wrap">
-  <h2>From file to finished</h2>
-  <p class="sub">Three steps, and the file never leaves your device.</p>
-  <div class="grid3 steps">
-    <div class="card step"><h3>Open a file</h3><p>Choose a PDF, Word, Excel, PowerPoint or book file. It is read in your browser; nothing is uploaded, and no account is needed.</p></div>
-    <div class="card step"><h3>Say what you need</h3><p>Pick a tool or type what you want. If you ask an AI, you choose which one: a model on your device, your own key, or the one a server includes.</p></div>
-    <div class="card step"><h3>Check and save</h3><p>See what changed, run the check that proves it, and save the file. There is no watermark on what you save.</p></div>
-  </div>
-</div></section>
-
 <section class="band" id="free"><div class="wrap">
   <h2>How Pyntra stays free</h2>
   <p class="sub">The tools cost almost nothing to run, because your device does the work.</p>
@@ -417,6 +434,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
     <button type="button" data-cat="ai" aria-pressed="false">AI</button>
   </div>
   <div class="faq" id="faqList">
+    <div class="q" data-cat="limits"><h3>What does the check not find?</h3><p>Names and street addresses, words inside pictures and scans, and text hidden behind a photo. It says so under every answer, and “Nothing found” does not mean the file is safe. What it found and missed in testing is published.</p></div>
     <div class="q" data-cat="limits"><h3>Is Pyntra free?</h3><p>Yes. The tools are free to use, with no account and no watermark on what you save.</p></div>
     <div class="q" data-cat="limits"><h3>Do I need an account?</h3><p>No, not for the tools. Signing in is only for the AI and the organisation features that a Pyntra server may include.</p></div>
     <div class="q" data-cat="limits"><h3>How large a file can I open?</h3><p>The book reader takes a PDF or EPUB up to 1 GB, and other kinds of file up to 150 MB. Beyond that, the limit is the memory of your device.</p></div>
@@ -444,7 +462,7 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
 </main>
 
 <footer><div class="wrap">
-  <nav><a href="/pyntra/app/">Open the app</a><a href="/pyntra/tools">All tools</a><a href="/pyntra/guides">Guides</a><a href="/pyntra/about">About</a><a href="/pyntra/contact">Contact</a><a href="/pyntra/privacy">Privacy</a><a href="/pyntra/terms">Terms</a></nav>
+  <nav><a href="/pyntra/app/">Open the app</a><a href="/pyntra/tools">All tools</a><a href="/pyntra/fix-it-for-me">Fix it for me</a><a href="/pyntra/accuracy">Accuracy</a><a href="/pyntra/guides">Guides</a><a href="/pyntra/about">About</a><a href="/pyntra/contact">Contact</a><a href="/pyntra/privacy">Privacy</a><a href="/pyntra/terms">Terms</a></nav>
   © 2026 Pyntra · Private, in your browser · Your files stay on your device.
 </div></footer>
 
@@ -453,6 +471,32 @@ footer nav { display: flex; flex-wrap: wrap; gap: 6px 20px; margin-bottom: 10px;
 (function () {
   'use strict';
   var $ = function (id) { return document.getElementById(id); };
+  // A chosen file goes to the app through this browser's own storage; the app takes it once and deletes the store.
+  var app = $('openApp').getAttribute('href') + '#tool=inspect';
+  function say(t) { $('dropSay').textContent = t; }
+  function forget() { try { indexedDB.deleteDatabase('pyntra-handed'); } catch (e) { /* no storage */ } }
+  window.addEventListener('pageshow', forget);
+  function hand(file) {
+    if (!file) return;
+    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) { $('dropSay').className = 'bad'; say('That is not a PDF. The check reads PDF files only.'); return; }
+    var go = function () { window.location.href = app; };
+    say('Opening the check');
+    try {
+      var req = indexedDB.open('pyntra-handed', 1);
+      req.onupgradeneeded = function () { req.result.createObjectStore('file'); };
+      req.onerror = go;
+      req.onsuccess = function () {
+        var db = req.result, tx;
+        try { tx = db.transaction('file', 'readwrite'); tx.objectStore('file').put({ file: file, at: Date.now() }, 'check'); } catch (e) { db.close(); go(); return; }
+        tx.oncomplete = tx.onabort = function () { db.close(); go(); };
+      };
+    } catch (e) { go(); }
+  }
+  $('choose').addEventListener('click', function (ev) { ev.preventDefault(); $('pick').click(); });
+  $('pick').addEventListener('change', function () { hand($('pick').files[0]); $('pick').value = ''; });
+  window.addEventListener('dragover', function (ev) { ev.preventDefault(); $('drop').classList.add('over'); });
+  window.addEventListener('dragleave', function (ev) { if (!ev.relatedTarget) $('drop').classList.remove('over'); });
+  window.addEventListener('drop', function (ev) { ev.preventDefault(); $('drop').classList.remove('over'); hand(ev.dataTransfer.files[0]); });
   // The question is carried to the app after a "#", which a browser never sends to a server.
   $('ask').addEventListener('submit', function (ev) {
     ev.preventDefault();
