@@ -1,0 +1,75 @@
+import {
+  aggregationFn_sum,
+  columnGroupingFeature,
+  createColumnHelper,
+  createExpandedRowModel,
+  createGroupedRowModel,
+  rowAggregationFeature,
+  rowExpandingFeature,
+  tableFeatures,
+  useTable,
+} from '@tanstack/react-table';
+import { orders, type Order } from './orders';
+
+const features = tableFeatures({
+  columnGroupingFeature,
+  groupedRowModel: createGroupedRowModel(),
+  rowExpandingFeature,
+  expandedRowModel: createExpandedRowModel(),
+  rowAggregationFeature,
+  aggregationFns: { sum: aggregationFn_sum },
+});
+
+const helper = createColumnHelper<typeof features, Order>();
+const columns = helper.columns([
+  helper.accessor('region', { header: 'Region' }),
+  helper.accessor('customer', { header: 'Customer' }),
+  helper.accessor('amount', { header: 'Amount', aggregationFn: 'sum' }),
+]);
+
+export function TanStackTable() {
+  const table = useTable({
+    features,
+    columns,
+    data: orders,
+    initialState: { grouping: ['region'], expanded: true },
+  });
+
+  return (
+    <table>
+      <thead>
+        {table.getHeaderGroups().map((group) => (
+          <tr key={group.id}>
+            {group.headers.map((header) => (
+              <th key={header.id} scope="col">
+                <table.FlexRender header={header} />
+              </th>
+            ))}
+          </tr>
+        ))}
+      </thead>
+      <tbody>
+        {table.getRowModel().rows.map((row) => (
+          <tr key={row.id}>
+            {row.getAllCells().map((cell) => (
+              <td key={cell.id}>
+                {cell.getIsGrouped() ? (
+                  <button
+                    aria-expanded={row.getIsExpanded()}
+                    onClick={row.getToggleExpandedHandler()}
+                  >
+                    {String(cell.getValue())} ({row.subRows.length})
+                  </button>
+                ) : cell.getIsPlaceholder() ? null : cell.getIsAggregated() ? (
+                  cell.column.id === 'amount' && String(cell.getValue())
+                ) : (
+                  <table.FlexRender cell={cell} />
+                )}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}

@@ -21,6 +21,13 @@ export interface ChangelogEntry {
 
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    date: '2026-12-25',
+    title: 'New guide: grouping rows in a React table for free',
+    items: [
+      { tag: 'New', text: 'Published a guide to grouping rows in a React table with totals, using plain React, TanStack Table 9 and the Tekivex UI grid. All three were run on the same data, and the files are published with it.' },
+    ],
+  },
+  {
     date: '2026-11-05',
     title: 'New guide: what a PDF says about you',
     items: [

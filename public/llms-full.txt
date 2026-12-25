@@ -68,6 +68,7 @@ URL: https://www.tekivex.com/product/dataflow
 - Sovereign, Self-Hosted Token Verification with Quantum Vault — Why sovereignty matters for cryptographic infrastructure and how to run self-hosted, no-third-party-trust token issuance and verification with Quantum Vault. (https://www.tekivex.com/use-cases/quantum-vault-sovereign-token-verification)
 
 ### Tekivex UI
+- How to Group Rows in a React Table for Free, With Totals — Three free ways to group rows in a React table and show a total for each group: plain React, TanStack Table 9 and a ready-made grid. Full code, tested on the same data, plus three mistakes that give wrong totals. (https://www.tekivex.com/use-cases/react-table-row-grouping-free)
 - Tekivex UI vs MUI vs Chakra: An Honest Comparison — How Tekivex UI compares with Material UI and Chakra on bundle size, theming, accessibility, and headless flexibility — with guidance on when to pick which. (https://www.tekivex.com/use-cases/tekivex-ui-vs-mui-chakra)
 - Tree-Shakeable, Headless Components: The Tekivex UI Design System — Tekivex UI ships headless primitives with zero runtime dependencies and tree-shakeable ESM. Here is the design-system philosophy and how to compose it. (https://www.tekivex.com/use-cases/tekivex-ui-headless-design-system)
 - Building Accessible Forms with Tekivex UI Primitives — Accessible forms are hard: labels, error states, ARIA, focus management. Tekivex UI’s form toolkit handles them so you build forms with explicit labels, errors and keyboard behavior. (https://www.tekivex.com/use-cases/tekivex-ui-accessible-forms)

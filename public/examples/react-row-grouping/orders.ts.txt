@@ -1,0 +1,14 @@
+export type Order = {
+  id: number;
+  region: string;
+  customer: string;
+  amount: number | null;
+};
+
+export const orders: Order[] = [
+  { id: 1, region: 'Europe', customer: 'Acorn', amount: 1200 },
+  { id: 2, region: 'Americas', customer: 'Cedar', amount: 450 },
+  { id: 3, region: 'Europe', customer: 'Birch', amount: 800 },
+  { id: 4, region: 'Americas', customer: 'Dogwood', amount: 950 },
+  { id: 5, region: 'Europe', customer: 'Elm', amount: null },
+];
