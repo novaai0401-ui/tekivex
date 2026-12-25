@@ -1006,9 +1006,9 @@ const sitemapIndex =
   `<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
   `  <sitemap>\n    <loc>${ORIGIN}/sitemap.xml</loc>\n    <lastmod>${LATEST_CHANGE}</lastmod>\n  </sitemap>\n` +
   `</sitemapindex>\n`;
-// /ui/sitemap.xml and /gridstorm/sitemap.xml are regenerated from the vendored
-// builds (scripts/prepare-ui.mjs, scripts/prepare-gridstorm.mjs) and are
-// listed in robots.txt; only substantial documentation pages appear in them.
+// /ui/sitemap.xml is written after vendoring and listed in robots.txt; it holds
+// only the allowlisted pages in scripts/docs-index-policy.mjs. /gridstorm
+// publishes no sitemap.
 
 const humans = [
   '/* TEAM */',

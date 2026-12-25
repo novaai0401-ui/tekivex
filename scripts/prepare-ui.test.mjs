@@ -96,3 +96,17 @@ it('judges thinness on the page content, not the sidebar, and drops placeholder 
     expect(readFileSync(join(root,'components/scaffold/index.html'),'utf8')).toContain('content="noindex, follow"');
   } finally {rmSync(root,{recursive:true,force:true});}
 });
+
+it('lists each page with the slash form of its canonical tag',async()=>{
+  const root=mkdtempSync(join(tmpdir(),'tekivex-ui-canonical-'));
+  try {
+    for (const [d,href] of [['alt','/ui/alt'],['docs','/ui/docs/']]) {
+      mkdirSync(join(root,d),{recursive:true});
+      writeFileSync(join(root,d,'index.html'),page(MIN_WORDS+10).replace('<head>',`<head><link rel="canonical" href="https://www.tekivex.com${href}">`));
+    }
+    await prepareUi(root);
+    const sitemap=readFileSync(join(root,'sitemap.xml'),'utf8');
+    expect(sitemap).toContain('<loc>https://www.tekivex.com/ui/alt</loc>');
+    expect(sitemap).toContain('<loc>https://www.tekivex.com/ui/docs/</loc>');
+  } finally {rmSync(root,{recursive:true,force:true});}
+});

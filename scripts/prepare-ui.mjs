@@ -144,6 +144,7 @@ function setRobots(document, content) {
 
 export async function prepareUi(target) {
   const indexable = [];
+  const addresses = [];
   let adsRemoved = 0;
   let thin = 0;
   const links = { prefixed: 0, renamed: 0, neutralised: 0 };
@@ -178,6 +179,10 @@ export async function prepareUi(target) {
     } else {
       const path = rel === 'index.html' ? '/' : '/' + rel.slice(0, -'index.html'.length);
       indexable.push(path);
+      // List the page exactly as its canonical tag does (with or without a slash).
+      const canonical = document.querySelector('link[rel="canonical"]')?.getAttribute('href') || '';
+      const own = BASE + path;
+      addresses.push(canonical.replace(/\/$/, '') === own.replace(/\/$/, '') ? canonical : own);
     }
     writeFileSync(file, dom.serialize());
     dom.window.close();
@@ -187,9 +192,10 @@ export async function prepareUi(target) {
   }
   if (!indexable.length) throw new Error('Tekivex UI build contains no substantial pages; refusing to publish an empty sitemap');
   indexable.sort();
+  addresses.sort();
   writeFileSync(
     join(target, 'sitemap.xml'),
-    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${indexable.map((p) => `<url><loc>${escape(BASE + p)}</loc></url>`).join('')}</urlset>`,
+    `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${addresses.map((u) => `<url><loc>${escape(u)}</loc></url>`).join('')}</urlset>`,
   );
   writeFileSync(
     join(target, 'sitemap-index.xml'),
