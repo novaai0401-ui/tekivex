@@ -155,6 +155,13 @@ owner's instruction, credited to "Tekivex team" with `ads` off. Its test found
 that JPG to PDF kept photo GPS data; the tool was fixed on 2026-11-02. It does
 not meet checklist item 1.
 
+2026-12-25: `react-table-row-grouping-free` was added the same way, on the
+owner's instruction, credited to "Tekivex team" with `ads` off. It is a group A
+article (it covers Tekivex UI alongside two other options), so it must never
+carry ads. Its four code files were built and run together in Chromium, and
+`src/content/__tests__/registry.test.ts` keeps the article's code identical to
+them.
+
 ## Before switching any article to `ads: true`
 
 1. A named person has tested the steps, added the evidence in its row, and is

@@ -1,0 +1,17 @@
+import { ThemeProvider, TkxDataGrid, type DataGridColumn } from 'tekivex-ui';
+import 'tekivex-ui/styles';
+import { orders, type Order } from './orders';
+
+const columns: DataGridColumn<Order>[] = [
+  { key: 'region', header: 'Region' },
+  { key: 'customer', header: 'Customer' },
+  { key: 'amount', header: 'Amount', align: 'right', aggregate: 'sum' },
+];
+
+export function ReadyMadeGrid() {
+  return (
+    <ThemeProvider mode="auto">
+      <TkxDataGrid data={orders} rowKey="id" columns={columns} groupBy="region" />
+    </ThemeProvider>
+  );
+}

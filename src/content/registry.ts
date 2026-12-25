@@ -50,6 +50,7 @@ const AUTHOR_BY_SLUG: Record<string, string> = {
   'is-a-deleted-pdf-page-really-gone': TEAM_AUTHOR_ID,
   'what-survives-merge-split-rotate-pdf': TEAM_AUTHOR_ID,
   'what-a-pdf-says-about-you': TEAM_AUTHOR_ID,
+  'react-table-row-grouping-free': TEAM_AUTHOR_ID,
 };
 
 const DEFAULT_AUTHOR_ID = 'chandan-kumar';
@@ -87,6 +88,7 @@ const DATES: Record<string, { published: string; modified?: string }> = {
   'is-a-deleted-pdf-page-really-gone':             { published: '2026-11-02' },
   'what-survives-merge-split-rotate-pdf':          { published: '2026-11-02' },
   'what-a-pdf-says-about-you':                     { published: '2026-11-05' },
+  'react-table-row-grouping-free':                 { published: '2026-12-25' },
 };
 
 function article(
@@ -357,6 +359,17 @@ export const ARTICLES: Article[] = [
   }),
 
   // ── Tekivex UI ─────────────────────────────────────────────────────────
+  article({
+    slug: 'react-table-row-grouping-free',
+    title: 'How to Group Rows in a React Table for Free, With Totals',
+    description:
+      'Three free ways to group rows in a React table and show a total for each group: plain React, TanStack Table 9 and a ready-made grid. Full code, tested on the same data, plus three mistakes that give wrong totals.',
+    productId: 'tekivex-ui',
+    productName: 'Tekivex UI',
+    kind: 'How-To',
+    keywords: ['react table row grouping', 'react data grid row grouping free', 'tanstack table v9 grouping', 'react table group by', 'mui data grid row grouping free'],
+    readingMinutes: 7,
+  }),
   article({
     slug: 'tekivex-ui-vs-mui-chakra',
     title: 'Tekivex UI vs MUI vs Chakra: An Honest Comparison',

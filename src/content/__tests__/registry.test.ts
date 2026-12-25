@@ -18,6 +18,12 @@ const MD = import.meta.glob('../../../public/use-cases/content/*.md', {
   eager: true,
 }) as Record<string, string>;
 
+const GROUPING_FILES = import.meta.glob('../../../public/examples/react-row-grouping/*.txt', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+}) as Record<string, string>;
+
 function readArticle(contentFile: string): string | undefined {
   const entry = Object.entries(MD).find(([path]) => path.endsWith(`/${contentFile}`));
   return entry?.[1];
@@ -75,6 +81,15 @@ describe('use-cases article registry', () => {
       // (Ignore '#' that appear inside fenced code blocks.)
       const withoutCode = md!.replace(/```[\s\S]*?```/g, '');
       expect(/^#\s/m.test(withoutCode), `markdown has a stray H1: ${a.contentFile}`).toBe(false);
+    }
+  });
+
+  it('the row grouping guide shows exactly the files it offers for download', () => {
+    const md = readArticle('react-table-row-grouping-free.md')!;
+    const files = Object.entries(GROUPING_FILES);
+    expect(files).toHaveLength(4);
+    for (const [path, source] of files) {
+      expect(md, path).toContain(`\n${source.trimEnd()}\n\`\`\``);
     }
   });
 
