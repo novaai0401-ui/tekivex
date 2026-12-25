@@ -57,3 +57,19 @@ it('reports every class of regression',async()=>{
     expect(kinds.some(k=>k.includes('/use-cases/'))).toBe(false);
   }finally{rmSync(root,{recursive:true,force:true});}
 });
+
+it('fails on an empty sitemap, a nested one listing noindex pages, and an index to nowhere',async()=>{
+  const {root,dist}=site({
+    'sitemap.xml':sitemap('/'),
+    'index.html':page('/'),
+    'hidden/index.html':page('/hidden/',{robots:'noindex, follow'}),
+    'gridstorm/sitemap.xml':sitemap(),
+    'other/sitemap.xml':'<urlset><!-- <loc>https://www.tekivex.com/</loc> --></urlset>',
+    'ui/playground/sitemap.xml':sitemap('/hidden/'),
+    'sitemap-index.xml':'<sitemapindex><sitemap><loc>https://www.tekivex.com/gone/sitemap.xml</loc></sitemap></sitemapindex>',
+  });
+  try{
+    const kinds=(await audit(dist)).failures.map(f=>`${f.kind} ${f.where}`).sort();
+    expect(kinds).toEqual(['empty-sitemap /gridstorm/sitemap.xml','empty-sitemap /other/sitemap.xml','noindex-in-sitemap /hidden/','sitemap-missing /gone/sitemap.xml']);
+  }finally{rmSync(root,{recursive:true,force:true});}
+});

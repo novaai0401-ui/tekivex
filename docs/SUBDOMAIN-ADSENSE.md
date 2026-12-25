@@ -25,6 +25,13 @@ the second rejection.
 | `/gridstorm/*` | `scripts/prepare-gridstorm.mjs` | Marks the hub, playground and example-app shells `noindex, follow`; `/gridstorm/sitemap.xml` lists documentation pages only; every doc page gets a meta description, `TechArticle` and `BreadcrumbList` data, and a unique title. |
 | `/analytics/*`, `/dataflow/*` | — | Contain no ad code upstream; left as-is. |
 
+While `DOCS_INDEXED` is false in `scripts/docs-index-policy.mjs`, a later step
+marks every `/ui` and `/gridstorm` page `noindex, follow`. The exceptions are the
+`/ui` pages in `INDEXED_UI_PAGES`: each is indexable, and listed in
+`/ui/sitemap.xml` at its canonical address, once it has at least 150 words of its
+own content. Until then the build prints a warning naming it. `/gridstorm`
+publishes no sitemap.
+
 Each app is vendored from the exact commit pinned in `apps.lock.json`, never
 from the moving tip of its `build` branch, and `dist/deploy-manifest.json`
 records which commits are live. To take an upstream change:
@@ -33,7 +40,7 @@ records which commits are live. To take an upstream change:
 
 `scripts/audit-dist.mjs` fails the build on any internal broken link, a
 sitemap page that is thin, noindexed, untitled, undescribed or uncanonical,
-a duplicate title, or ad markup outside `/use-cases/*` and `/product/*`.
+a published sitemap with no addresses, a duplicate title, or ad markup outside `/use-cases/*` and `/product/*`.
 
 So even if an upstream app repo re-adds ad code, the deployed `www.tekivex.com`
 tree will not serve it. Please still remove it at the source so the standalone

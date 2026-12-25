@@ -25,5 +25,7 @@ for (const path of ['/gridstorm/','/gridstorm/docs/','/gridstorm/docs/getting-st
     assert.ok(html.includes(`href="https://www.tekivex.com${path}"`),'expected canonical missing');
   });
 }
-await check('/gridstorm/sitemap.xml',async r=>{assert.equal(r.status,200);assert.ok(!(await r.text()).includes('#'),'fragment sitemap URLs remain');});
+await check('/ui/sitemap.xml',async r=>{assert.equal(r.status,200);assert.match(await r.text(),/<loc>/,'sitemap has no addresses');});
+// Withdrawn. The /gridstorm/* rewrite may answer with the hub page, so check the body, not the status.
+await check('/gridstorm/sitemap.xml',async r=>assert.ok(!(await r.text()).includes('<urlset'),'sitemap is still published'));
 process.exitCode=failures?1:0;

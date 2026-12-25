@@ -31,7 +31,7 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { prepareGridstorm } from './prepare-gridstorm.mjs';
 import { prepareUi } from './prepare-ui.mjs';
-import { DOCS_INDEXED, deindexDocs } from './docs-index-policy.mjs';
+import { DOCS_INDEXED, INDEXED_UI_PAGES, deindexDocs } from './docs-index-policy.mjs';
 import { prepareDataflow } from './prepare-dataflow.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -139,7 +139,11 @@ for (const app of APPS) {
   if (app.path === 'ui') await prepareUi(target);
   if (app.path === 'dataflow') prepareDataflow(target);
   if (!DOCS_INDEXED && (app.path === 'ui' || app.path === 'gridstorm')) {
-    console.log(`  /${app.path}: ${deindexDocs(target)} pages marked noindex; sitemap emptied (see scripts/docs-index-policy.mjs)`);
+    const allow = app.path === 'ui' ? INDEXED_UI_PAGES : [];
+    const { noindexed, indexed, skipped } = deindexDocs(target, { base: `/${app.path}`, allow });
+    console.log(`  /${app.path}: ${noindexed} pages marked noindex; ${allow.length ? `${indexed.length} of ${allow.length} allowlisted pages in the sitemap` : 'no sitemap published'} (see scripts/docs-index-policy.mjs)`);
+    for (const { path, words } of indexed) console.log(`    ✓ ${path} indexable (${words} words)`);
+    for (const { path, reason } of skipped) console.warn(`    ⚠ ${path} is on the index allowlist but stays noindex: ${reason}`);
   }
   ok++;
 }

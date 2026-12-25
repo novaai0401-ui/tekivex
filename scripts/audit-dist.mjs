@@ -6,6 +6,8 @@
 //     canonical, a noindex directive, fewer than MIN_WORDS words of its own
 //     content (navigation, sidebars, headers and footers excluded), placeholder
 //     text, or a claim that a Tekivex product needs a paid licence;
+//   • any published sitemap, at any depth, that has no addresses, lists a
+//     page marked noindex, or (a sitemap index) points to a missing sitemap;
 //   • unrendered Markdown container syntax (:::tip ... :::) in page prose;
 //   • two sitemap pages sharing a <title>;
 //   • a same-site link, on any sitemap page, to a path that is neither a
@@ -42,6 +44,14 @@ function* htmlFiles(dir) {
   }
 }
 
+function* sitemapFiles(dir) {
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const f = join(dir, e.name);
+    if (e.isDirectory()) yield* sitemapFiles(f);
+    else if (/^sitemap.*\.xml$/.test(e.name)) yield f;
+  }
+}
+
 /** Resolve a URL path to the file Render would serve, or null. */
 export function fileFor(dist, pathname) {
   const p = join(dist, decodeURIComponent(pathname));
@@ -71,6 +81,22 @@ export async function audit(dist) {
 
   const sitemaps = ['sitemap.xml', 'ui/sitemap.xml', 'gridstorm/sitemap.xml', 'analytics/sitemap.xml', 'dataflow/sitemap.xml', 'pyntra/sitemap.xml']
     .map((s) => join(dist, s)).filter(existsSync);
+  // Every published sitemap, including ones vendored apps carry in subfolders.
+  for (const map of sitemapFiles(dist)) {
+    const name = '/' + relative(dist, map).split(sep).join('/');
+    const xml = readFileSync(map, 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+    const locs = [...xml.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map((m) => m[1]);
+    if (!locs.length) { fail('empty-sitemap', name); continue; }
+    const isIndex = /<sitemapindex\b/.test(xml);
+    if (sitemaps.includes(map)) continue; // its pages get the full check below
+    for (const loc of locs) {
+      const url = new URL(loc);
+      const file = url.origin === ORIGIN ? fileFor(dist, url.pathname) : null;
+      if (isIndex) { if (!file) fail('sitemap-missing', url.pathname, name.slice(1)); continue; }
+      const robots = file && readFileSync(file, 'utf8').match(/<meta\s[^>]*name=["']robots["'][^>]*>/i)?.[0];
+      if (robots && /noindex/i.test(robots)) fail('noindex-in-sitemap', url.pathname, name.slice(1));
+    }
+  }
   const titles = new Map();
   let pages = 0;
   for (const map of sitemaps) {
