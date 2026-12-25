@@ -31,6 +31,8 @@ export interface Article {
   authorId: string;
   /** Markdown file under public/use-cases/content/<contentFile> */
   contentFile: string;
+  /** Picture shown when the article is shared: 1200×630, under /images/share/. Defaults to the site picture. */
+  shareImage?: { src: string; alt: string };
   /**
    * Whether this article may carry an ad unit. Off unless an editor turns it
    * on after the article has passed review: original, firsthand material that

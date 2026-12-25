@@ -810,6 +810,15 @@ function articleHtml(article, contentHtml) {
   html = html.replace(/<meta\s+name="twitter:title"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:title" content="${escapeHtml(article.title)}" />`);
   html = html.replace(/<meta\s+name="twitter:description"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:description" content="${escapeHtml(description)}" />`);
 
+  if (article.shareImage) {
+    const src = `${ORIGIN}${article.shareImage.src}`;
+    const alt = escapeHtml(article.shareImage.alt);
+    html = html.replace(/<meta\s+property="og:image"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image" content="${src}" />`);
+    html = html.replace(/<meta\s+property="og:image:alt"\s+content="[^"]*"\s*\/?>/, `<meta property="og:image:alt" content="${alt}" />`);
+    html = html.replace(/<meta\s+name="twitter:image"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="${src}" />`);
+    html = html.replace(/<meta\s+name="twitter:image:alt"\s+content="[^"]*"\s*\/?>/, `<meta name="twitter:image:alt" content="${alt}" />`);
+  }
+
   const author = AUTHORS[article.authorId];
   const authorLd = author
     ? { '@type': 'Person', name: author.name, url: author.url, jobTitle: author.role, sameAs: author.sameAs }
@@ -824,7 +833,7 @@ function articleHtml(article, contentHtml) {
     publisher: { '@type': 'Organization', name: 'Tekivex', url: ORIGIN, logo: { '@type': 'ImageObject', url: `${ORIGIN}/logo.svg` } },
     datePublished: article.datePublished,
     dateModified: article.dateModified,
-    image: `${ORIGIN}/og-tekivex.png`,
+    image: `${ORIGIN}${article.shareImage?.src ?? '/og-tekivex.png'}`,
     inLanguage: 'en',
     keywords: (article.keywords || []).join(', '),
     about: { '@type': 'SoftwareApplication', name: article.productName, applicationCategory: 'DeveloperApplication' },
@@ -983,7 +992,8 @@ const rssXml =
   `    <language>en-us</language>\n` +
   `    <lastBuildDate>${NOW_RFC}</lastBuildDate>\n` +
   `    <atom:link href="${ORIGIN}/feed.xml" rel="self" type="application/rss+xml" />\n` +
-  articleRoutes
+  [...articleRoutes]
+    .sort((a, b) => b.pubDate - a.pubDate) // newest first, as feed readers expect
     .map((r) => {
       const link = `${ORIGIN}${r.path}`;
       return `    <item>\n      <title>${escapeHtml(r.title)}</title>\n      <link>${link}</link>\n      <guid isPermaLink="true">${link}</guid>\n      <description>${escapeHtml(r.description)}</description>\n      <category>${escapeHtml(r.category)}</category>\n      <pubDate>${r.pubDate.toUTCString()}</pubDate>\n    </item>`;

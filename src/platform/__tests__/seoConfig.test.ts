@@ -100,6 +100,13 @@ describe('getSeoForRoute', () => {
     expect(seo.title).toBe(home.title);
   });
 
+  it('an article shares its own picture, or the site picture when it has none', () => {
+    const own = getSeoForRoute('/use-cases/react-table-row-grouping-free');
+    expect(own.ogImage).toMatch(/\/images\/share\/react-table-row-grouping-free\.png$/);
+    expect(own.twitterImage).toBe(own.ogImage);
+    expect(getSeoForRoute('/use-cases/how-to-merge-pdf-free').ogImage).toMatch(/\/og-tekivex\.png$/);
+  });
+
   // ── All SeoConfig objects are well-formed ─────────────────────────────────
 
   it('every returned config has title, description, and ogTitle', () => {

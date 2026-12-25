@@ -501,6 +501,7 @@ export function getSeoForRoute(route: string): SeoConfig {
     if (article) {
       const title = `${article.title} | Tekivex`;
       const url = `${BASE_URL}${route}`;
+      const image = `${BASE_URL}${article.shareImage?.src ?? '/og-tekivex.png'}`;
       return {
         title,
         description: article.description,
@@ -508,11 +509,11 @@ export function getSeoForRoute(route: string): SeoConfig {
         canonical: url,
         ogTitle: article.title,
         ogDescription: article.description,
-        ogImage: `${BASE_URL}/og-tekivex.png`,
+        ogImage: image,
         ogType: 'article',
         twitterTitle: article.title,
         twitterDescription: article.description,
-        twitterImage: `${BASE_URL}/og-tekivex.png`,
+        twitterImage: image,
         jsonLd: [
           {
             '@context': 'https://schema.org',
@@ -534,7 +535,7 @@ export function getSeoForRoute(route: string): SeoConfig {
             },
             datePublished: article.datePublished,
             dateModified: article.dateModified,
-            image: `${BASE_URL}/og-tekivex.png`,
+            image,
             inLanguage: 'en',
             keywords: article.keywords.join(', '),
             about: { '@type': 'SoftwareApplication', name: article.productName, applicationCategory: 'DeveloperApplication' },

@@ -367,6 +367,10 @@ export const ARTICLES: Article[] = [
     productId: 'tekivex-ui',
     productName: 'Tekivex UI',
     kind: 'How-To',
+    shareImage: {
+      src: '/images/share/react-table-row-grouping-free.png',
+      alt: 'A table of orders grouped by region, with a total for Europe and for Americas',
+    },
     keywords: ['react table row grouping', 'react data grid row grouping free', 'tanstack table v9 grouping', 'react table group by', 'mui data grid row grouping free'],
     readingMinutes: 7,
   }),
