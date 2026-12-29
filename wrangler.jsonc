@@ -1,0 +1,14 @@
+{
+  // Cloudflare Workers project that serves the static site. See docs/CLOUDFLARE.md.
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "tekivex",
+  "compatibility_date": "2026-12-01",
+  // Runs before each deploy, after the normal build has written dist/.
+  "build": { "command": "node scripts/prepare-cloudflare.mjs" },
+  "assets": {
+    "directory": "./dist-cloudflare",
+    "html_handling": "auto-trailing-slash",
+    // Unknown addresses must be real 404s, never the home page.
+    "not_found_handling": "404-page"
+  }
+}

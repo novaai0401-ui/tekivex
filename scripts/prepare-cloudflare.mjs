@@ -1,7 +1,7 @@
-// Copies the finished dist/ to dist-cloudflare/ and adapts it to Cloudflare
-// Pages. dist/ itself is not changed, so the Render deploy is unaffected.
+// Copies the finished dist/ to dist-cloudflare/ and adapts it to Cloudflare.
+// dist/ itself is not changed, so the Render deploy is unaffected.
 //
-// Cloudflare Pages serves about/index.html at /about/ and redirects /about to
+// Cloudflare serves about/index.html at /about/ and redirects /about to
 // it, but this site's canonical addresses have no trailing slash. Saved as
 // about.html, the same page is served at /about and /about/ redirects there.
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import { cpSync, existsSync, readFileSync, readdirSync, renameSync, rmSync, rmdi
 import { dirname, join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const MAX_FILES = 20000; // Cloudflare Pages, free plan
+const MAX_FILES = 20000; // Cloudflare, free plan
 const MAX_BYTES = 25 * 1024 * 1024;
 
 export function* walk(dir) {
@@ -60,16 +60,14 @@ export function redirectsFile(renderYaml) {
   return rules.flatMap(([, from, to]) => [`${from} ${to} 301`, `${from}/ ${to} 301`]).join('\n') + '\n';
 }
 
-/** Keeps the free pages.dev copies out of search results. */
+/** Keeps the free workers.dev copies out of search results. */
 export const HEADERS = [
-  'https://:project.pages.dev/*',
-  '  X-Robots-Tag: noindex',
-  'https://:version.:project.pages.dev/*',
+  'https://:worker.:account.workers.dev/*',
   '  X-Robots-Tag: noindex',
   '',
 ].join('\n');
 
-/** Whether Cloudflare Pages answers this address directly, without a redirect. */
+/** Whether Cloudflare answers this address directly, without a redirect. */
 export function servedDirectly(dir, pathname) {
   const p = join(dir, decodeURIComponent(pathname));
   if (pathname.endsWith('/')) return existsSync(join(p, 'index.html'));

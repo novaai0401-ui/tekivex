@@ -58,3 +58,10 @@ it('carries over every redirect but no wildcard, and drops the www rule', () => 
   expect(rules).toContain('/privacy /privacy-policy 301\n/privacy/ /privacy-policy 301\n');
   expect(rules).not.toMatch(/\*|tekivex\.com| 200/);
 });
+
+it('matches the folder wrangler.jsonc deploys, with real 404s', () => {
+  const config = readFileSync(join(process.cwd(), 'wrangler.jsonc'), 'utf8');
+  expect(config).toContain('"directory": "./dist-cloudflare"');
+  expect(config).toContain('"command": "node scripts/prepare-cloudflare.mjs"');
+  expect(config).toContain('"not_found_handling": "404-page"');
+});

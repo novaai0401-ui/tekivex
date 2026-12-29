@@ -11,3 +11,6 @@ coverage/
 
 # transient clones made by scripts/fetch-apps.mjs
 .tmp-apps/
+
+# local Cloudflare test server
+.wrangler/
