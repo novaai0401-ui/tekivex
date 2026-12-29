@@ -115,7 +115,7 @@ jobs:
           node scripts/verify-editorial-build.mjs
           node scripts/verify-gridstorm-build.mjs
 
-      - name: Prepare and check the Cloudflare Pages copy
+      - name: Prepare and check the Cloudflare copy
         run: node scripts/prepare-cloudflare.mjs
 
       - name: Upload dist artifact
