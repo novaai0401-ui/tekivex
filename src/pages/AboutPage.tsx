@@ -1,4 +1,5 @@
 import { Icon } from '../icons/Icon';
+import { Aurora } from '../layout/HeroPanel';
 import { Link } from '../App';
 
 const PRODUCTS = [
@@ -102,23 +103,12 @@ const TECH_STACK = [
 
 export function AboutPage() {
   return (
-    <div className="tx-page">
-
-      {/* ── Ambient background ── */}
-      <div className="tx-bg" aria-hidden="true">
-        <div className="tx-orb tx-orb-1" />
-        <div className="tx-orb tx-orb-2" />
-        <div className="tx-orb tx-orb-3" />
-        <div className="tx-grid-overlay" />
-      </div>
+    <div className="tx-page tx-home">
 
       {/* ── Hero ── */}
-      <section className="tx-hero" style={{ minHeight: 'auto', paddingBottom: '3rem' }}>
+      <section className="tx-hero tx-panel tx-hero--single">
+        <Aurora />
         <div className="tx-hero-content" style={{ maxWidth: 760 }}>
-          <span className="tx-eyebrow-pill">
-            <span className="tx-eyebrow-dot" />
-            About Tekivex
-          </span>
           <h1 className="tx-hero-title">
             Free developer tools,{' '}
             <span className="tx-gradient-text">independently built</span>
@@ -132,14 +122,14 @@ export function AboutPage() {
           <div className="tx-hero-ctas">
             <a
               href="https://github.com/novaai0401-ui/tekivex-issue-report/issues"
-              className="tx-cta-btn"
+              className="tx-hero-primary"
               target="_blank"
               rel="noopener noreferrer"
             >
               <Icon name="github" size={16} />
               Report an Issue
             </a>
-            <a href="/products" className="tx-ghost-btn">
+            <a href="/products" className="tx-hero-secondary">
               Explore Products
             </a>
           </div>

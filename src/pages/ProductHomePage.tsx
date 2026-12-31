@@ -1,16 +1,17 @@
 import React from 'react';
 import { usePlatform } from '../platform/PlatformProvider';
 import { Icon } from '../icons/Icon';
+import { HeroPanel } from '../layout/HeroPanel';
 import { Link, navigate } from '../App';
 import { getArticlesForProductId } from '../content/registry';
 import { getEditorial } from '../platform/productEditorial';
 import type { ProductManifest, ProductStatus } from '../platform/types';
 
-const STATUS_CONFIG: Record<ProductStatus, { label: string; color: string; bg: string }> = {
-  ga:           { label: 'Generally Available', color: '#16a34a', bg: 'rgba(22, 163, 74, 0.08)' },
-  beta:         { label: 'Beta',                color: '#d97706', bg: 'rgba(217, 119, 6, 0.08)' },
-  preview:      { label: 'Preview',             color: '#8b5cf6', bg: 'rgba(124, 58, 237, 0.08)' },
-  'coming-soon':{ label: 'Coming Soon',         color: 'var(--hub-text-secondary)', bg: 'rgba(100, 116, 139, 0.08)' },
+const STATUS_LABEL: Record<ProductStatus, string> = {
+  ga: 'Generally Available',
+  beta: 'Beta',
+  preview: 'Preview',
+  'coming-soon': 'Coming Soon',
 };
 
 // ── Editorial explainer section ───────────────────────────────────
@@ -68,29 +69,26 @@ function ProductEditorialSection({ product }: { product: ProductManifest }) {
 // ── Generic product home (for non-gridstorm products) ─────────────
 
 function GenericProductHome({ product }: { product: ProductManifest }) {
-  const status = STATUS_CONFIG[product.status];
+  const status = STATUS_LABEL[product.status];
   const guides = getArticlesForProductId(product.id).filter((a) => a.productName === product.name);
 
   return (
     <div className="prod-home">
       {/* Breadcrumb */}
       <div className="prod-breadcrumb">
-        <button className="prod-bc-link" onClick={() => navigate('/products')}>
-          ← All Products
-        </button>
+        <Link to="/products" className="prod-bc-link">← All Products</Link>
         <span className="prod-bc-sep">/</span>
         <span className="prod-bc-current">{product.name}</span>
       </div>
 
       {/* Hero */}
-      <div className="prod-hero" style={{ '--product-color': product.color, '--product-accent': product.accentColor } as React.CSSProperties}>
-        <div className="prod-hero-icon" style={{ background: product.accentColor, color: product.color }}>
+      <HeroPanel className="prod-hero">
+        <div className="prod-hero-icon">
           <Icon name={product.iconName} size={36} />
         </div>
         <div className="prod-hero-text">
           <div className="prod-hero-badges">
-            <span className="plat-badge" style={{ color: status.color, background: status.bg }}>{status.label}</span>
-            <span className="prod-version">v{product.version}</span>
+            <span className="tx-panel-badge">{status}</span>
           </div>
           <h1 className="prod-hero-name">{product.name}</h1>
           <p className="prod-hero-tagline">{product.tagline}</p>
@@ -99,14 +97,14 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
           {/* CTAs */}
           <div className="prod-hero-ctas">
             {product.primaryDemoPath && (
-              <a href={product.primaryDemoPath} className="plat-btn-primary" style={{ background: product.color }} target="_blank" rel="noopener noreferrer">
+              <a href={product.primaryDemoPath} className="tx-hero-primary" target="_blank" rel="noopener noreferrer">
                 Open Demo →
               </a>
             )}
             {product.docsRoot && (
               <a
                 href={product.docsRoot}
-                className="plat-btn-secondary"
+                className="tx-hero-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
               >
@@ -115,13 +113,13 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
             )}
           </div>
         </div>
-      </div>
+      </HeroPanel>
 
       {/* Stats */}
       <div className="prod-stats-row">
         {product.stats.map(s => (
           <div key={s.label} className="prod-stat-block">
-            <div className="prod-stat-value" style={{ color: product.color }}>{s.value}</div>
+            <div className="prod-stat-value">{s.value}</div>
             <div className="prod-stat-label">{s.label}</div>
           </div>
         ))}
@@ -130,7 +128,7 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
       {/* Features + Quick Links */}
       <div className="prod-body-grid">
         <div className="prod-features-card">
-          <h3 className="prod-card-title">Key Capabilities</h3>
+          <h2 className="prod-card-title">Key capabilities</h2>
           <ul className="plat-feature-list">
             {product.keyFeatures.map(f => (
               <li key={f} className="plat-feature-item">
@@ -143,7 +141,7 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
 
         {product.quickLinks.length > 0 && (
           <div className="prod-links-card">
-            <h3 className="prod-card-title">Quick Links</h3>
+            <h2 className="prod-card-title">Quick links</h2>
             <div className="prod-links-list">
               {product.quickLinks.map(link => (
                 link.external ? (
@@ -153,11 +151,11 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
                     {link.isNew && <span className="plat-new-pill">New</span>}
                   </a>
                 ) : (
-                  <button key={link.label} className="prod-link-row" onClick={() => navigate(link.path)}>
+                  <Link key={link.label} to={link.path} className="prod-link-row">
                     <Icon name="chevron-right" size={14} />
                     <span>{link.label}</span>
                     {link.isNew && <span className="plat-new-pill">New</span>}
-                  </button>
+                  </Link>
                 )
               ))}
             </div>
@@ -171,7 +169,7 @@ function GenericProductHome({ product }: { product: ProductManifest }) {
       {/* In-depth guides — internal links to the use-cases hub */}
       {guides.length > 0 && (
         <section className="prod-guides">
-          <h3 className="prod-card-title">In-depth guides &amp; deep dives</h3>
+          <h2 className="prod-card-title">In-depth guides &amp; deep dives</h2>
           <p className="prod-guides-sub">
             Engineering articles on {product.name} — architecture, use cases, and comparisons,
             written by the Tekivex Engineering team.

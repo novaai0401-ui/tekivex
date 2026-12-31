@@ -1,3 +1,4 @@
+import { HeroPanel } from '../layout/HeroPanel';
 import { Link } from '../App';
 import { getArticlesGroupedByProduct, getAllArticles } from './registry';
 import { getAllProducts } from '../platform/registry';
@@ -10,8 +11,7 @@ export function ContentHub() {
 
   return (
     <div className="uc-hub">
-      <header className="uc-hub-header">
-        <div className="uc-hub-eyebrow">Use Cases</div>
+      <HeroPanel>
         <h1 className="uc-hub-title">
           Product guides, comparisons &amp; <span className="tx-gradient-text">deep dives</span>
         </h1>
@@ -19,7 +19,7 @@ export function ContentHub() {
           {total} in-depth articles on the Tekivex product suite — how each library works,
           how to put it to work, and how it compares. Written by the Tekivex Engineering team.
         </p>
-      </header>
+      </HeroPanel>
 
       {apps.length > 0 && (
         <section className="uc-hub-section" aria-label="Free apps you can use live">

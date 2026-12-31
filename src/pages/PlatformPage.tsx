@@ -3,6 +3,7 @@ import { usePlatform } from '../platform/PlatformProvider';
 import { Icon } from '../icons/Icon';
 import type { ProductManifest, ProductStatus, ProductTier } from '../platform/types';
 import { BrandFaq } from '../layout/BrandFaq';
+import { Aurora } from '../layout/HeroPanel';
 import { Link } from '../App';
 import { getAllArticles } from '../content/registry';
 
@@ -211,8 +212,8 @@ export function PlatformPage() {
     <div className="tx-page tx-home">
 
       {/* ── Hero ── */}
-      <section className="tx-hero">
-        <div className="tx-aurora" aria-hidden="true"><i /><i /><i /></div>
+      <section className="tx-hero tx-panel">
+        <Aurora />
         <div className="tx-hero-content">
           <span className="tx-eyebrow-pill">Free to use · No sign-up</span>
           <h1 className="tx-hero-title">

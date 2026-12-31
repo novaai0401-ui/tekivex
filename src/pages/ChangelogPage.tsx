@@ -1,3 +1,4 @@
+import { HeroPanel } from '../layout/HeroPanel';
 import { Link } from '../App';
 import { getChangelog } from '../content/changelog';
 
@@ -17,14 +18,13 @@ export function ChangelogPage() {
   const entries = getChangelog();
   return (
     <div className="cl-page" data-testid="changelog-page">
-      <header className="uc-hub-header">
-        <div className="uc-hub-eyebrow">Changelog</div>
+      <HeroPanel>
         <h1 className="uc-hub-title">What&apos;s <span className="tx-gradient-text">new</span></h1>
         <p className="uc-hub-sub">
           A running, dated record of what we&apos;ve shipped across the Tekivex tools and products.
           Have an idea or found a bug? <Link to="/contact">Tell us</Link>.
         </p>
-      </header>
+      </HeroPanel>
 
       <ol className="cl-list">
         {entries.map((e) => (

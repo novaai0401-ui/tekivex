@@ -216,7 +216,7 @@ export function TopNav({ route }: TopNavProps) {
           {/* Platform home */}
           <a
             href="/products"
-            className={`top-nav-link ${!activeProductId ? 'active' : ''}`}
+            className={`top-nav-link${route === '/' || route === '/products' ? ' active' : ''}`}
             onClick={(e) => { e.preventDefault(); navigate('/products'); setMobileMenuOpen(false); }}
           >
             Platform

@@ -9,7 +9,8 @@ marked.setOptions({ gfm: true, breaks: false });
  * repo), so rendering the parsed HTML directly is safe.
  */
 export function Markdown({ source }: { source: string }) {
-  const html = useMemo(() => marked.parse(source) as string, [source]);
+  // Wide code scrolls sideways, so keyboard users must be able to reach it.
+  const html = useMemo(() => (marked.parse(source) as string).replace(/<pre>/g, '<pre tabindex="0">'), [source]);
   return (
     <div
       className="uc-article-body"

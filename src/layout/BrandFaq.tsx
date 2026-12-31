@@ -212,7 +212,7 @@ export function BrandFaq() {
                 }}
               >
                 <span>{f.question}</span>
-                <span style={{ color: 'var(--hub-accent)', fontSize: 22, fontWeight: 400 }}>
+                <span style={{ color: 'var(--hub-accent-light)', fontSize: 22, fontWeight: 400 }}>
                   {open ? '−' : '+'}
                 </span>
               </button>
