@@ -56,6 +56,15 @@ describe('App', () => {
     expect(screen.getAllByText('Platform').length).toBeGreaterThan(0);
   });
 
+  it('gives the home page one descriptive heading and real links to every product', () => {
+    render(<App />);
+    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent('Free React data grid and private PDF tools');
+    for (const id of ['gridstorm', 'tekivex-ui', 'quantum-vault', 'pyntra', 'analytics-studio', 'dataflow']) {
+      expect(document.querySelector(`.tx-card a[href="/product/${id}"]`), id).not.toBeNull();
+    }
+  });
+
   it('renders ProductHomePage when route starts with "/product/"', () => {
     window.location.hash = '#/product/gridstorm';
     render(<App />);

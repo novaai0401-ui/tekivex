@@ -83,7 +83,7 @@ export function BrandFaq() {
       }}
     >
       <header style={{ marginBottom: 40, textAlign: 'center' }}>
-        <div className="tx-eyebrow" style={{ marginBottom: 12, color: 'var(--hub-accent)', fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+        <div className="tx-eyebrow" style={{ marginBottom: 12, color: 'var(--hub-accent-light)', fontWeight: 700, fontSize: 12, letterSpacing: '0.1em', textTransform: 'uppercase' }}>
           About Tekivex
         </div>
         <h2
