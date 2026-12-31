@@ -75,6 +75,7 @@ function ProductSwitcher({ currentRoute }: { currentRoute: string }) {
         onClick={() => setOpen(!open)}
         aria-haspopup="listbox"
         aria-expanded={open}
+        aria-label={activeProduct ? activeProduct.name : 'Products'}
       >
         {activeProduct ? (
           <>

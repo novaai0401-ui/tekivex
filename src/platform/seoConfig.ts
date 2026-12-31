@@ -9,11 +9,10 @@ const BASE_URL = 'https://www.tekivex.com';
 
 // ── Home ──────────────────────────────────────────────────────────────────
 const HOME_SEO: SeoConfig = {
-  title: 'Free PDF Tools & Developer Libraries, No Upload — Tekivex',
+  title: 'Free React Data Grid & Private PDF Tools — Tekivex',
   description:
-    'Free developer tools & private web apps: GridStorm data grid, Tekivex UI components, ' +
-    'Quantum Vault tokens on npm — plus 8 free in-browser tools (merge/split/compress PDF, ' +
-    'CSV to chart) and hosted apps. Files never uploaded.',
+    'Free React data grid with row grouping and totals, ' +
+    'plus PDF tools that run in your browser. No sign-up, and your files are never uploaded.',
   keywords: [
     'free developer tools',
     'free data grid',

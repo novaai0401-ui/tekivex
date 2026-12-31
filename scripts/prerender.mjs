@@ -431,12 +431,12 @@ const products = PRODUCTS.map((p) => ({ id: p.id, name: p.name, tagline: p.tagli
 const routes = [
   {
     path: '/',
-    title: 'Free PDF Tools & Developer Libraries, No Upload — Tekivex',
+    title: 'Free React Data Grid & Private PDF Tools — Tekivex',
     description:
-      'Free developer tools & private web apps: GridStorm data grid, Tekivex UI components, Quantum Vault tokens on npm — plus 8 free in-browser tools (merge/split/compress PDF, CSV to chart) and hosted apps. Files never uploaded.',
-    h1: 'Tekivex — free developer tools',
+      'Free React data grid with row grouping and totals, plus PDF tools that run in your browser. No sign-up, and your files are never uploaded.',
+    h1: 'Free React data grid and private PDF tools',
     body:
-      'Tekivex groups several free products under one roof: the GridStorm, Tekivex UI, and Quantum Vault libraries on npm, plus the hosted apps Pyntra, Analytics Studio, and DataFlow that run in your browser with nothing to install.',
+      'Tekivex groups several free products under one roof. Try the free React data grid with your own CSV, or merge, split and compress PDFs in your browser. There are the GridStorm, Tekivex UI, and Quantum Vault libraries on npm, plus the hosted apps Pyntra, Analytics Studio, and DataFlow that run in your browser with nothing to install.',
     contentHtml: `${featuredGuidesBlock(8)}<h2 style="font-size:1.5rem;font-weight:800;color:#0a0f1f;margin:40px 0 16px">The Tekivex product suite</h2>${productSummaryBlock}`,
   },
   {

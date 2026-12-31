@@ -201,7 +201,7 @@ export function Footer() {
 }
 
 const footerLinkStyle: React.CSSProperties = {
-  color: '#475569',
+  color: 'var(--hub-text-secondary)',
   textDecoration: 'none',
   fontSize: 13,
   fontWeight: 500,

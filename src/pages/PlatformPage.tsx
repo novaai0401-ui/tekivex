@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { usePlatform } from '../platform/PlatformProvider';
 import { Icon } from '../icons/Icon';
 import type { ProductManifest, ProductStatus, ProductTier } from '../platform/types';
@@ -19,43 +19,25 @@ const TIER_CONFIG: Record<ProductTier, { label: string }> = {
   'platform':    { label: 'Platform' },
 };
 
-// ── 3D Tilt Product Card ──────────────────────────────────────────────
+// ── Product Card ──────────────────────────────────────────────────────
 
-function ProductCard3D({ product }: { product: ProductManifest }) {
-  const { navigate } = usePlatform();
-  const [tilt, setTilt] = useState({ x: 0, y: 0, active: false });
+/** Moves the card's soft light to the pointer. Set on the element, so nothing re-renders. */
+function followPointer(e: React.PointerEvent<HTMLElement>) {
+  const rect = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+  e.currentTarget.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}
 
+function ProductCard({ product }: { product: ProductManifest }) {
   const isLive = product.status !== 'coming-soon';
   const status = STATUS_CONFIG[product.status];
   const tier   = TIER_CONFIG[product.tier];
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const x = (e.clientX - rect.left) / rect.width - 0.5;
-    const y = (e.clientY - rect.top)  / rect.height - 0.5;
-    setTilt({ x, y, active: true });
-  };
-
-  const handleMouseLeave = () => setTilt({ x: 0, y: 0, active: false });
-
-  const transform = tilt.active
-    ? `perspective(900px) rotateY(${tilt.x * 16}deg) rotateX(${-tilt.y * 16}deg) translateZ(14px) scale(1.015)`
-    : 'perspective(900px) rotateY(0deg) rotateX(0deg) translateZ(0px) scale(1)';
-
-  const shadow = tilt.active
-    ? `${-tilt.x * 30}px ${tilt.y * 30}px 60px ${product.color}45, 0 28px 70px rgba(0,0,0,0.55), inset 0 1px 0 rgba(255,255,255,0.12)`
-    : `0 4px 28px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.07)`;
-
-  const transition = tilt.active
-    ? 'transform 0.06s ease-out, box-shadow 0.06s ease-out'
-    : 'transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s cubic-bezier(0.23,1,0.32,1)';
-
   return (
     <div
       className={`tx-card${isLive ? '' : ' tx-card-soon'}`}
-      style={{ '--product-color': product.color, transform, boxShadow: shadow, transition } as React.CSSProperties}
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
+      style={{ '--product-color': product.color } as React.CSSProperties}
+      onPointerMove={followPointer}
     >
       {/* Gradient accent bar at top */}
       <div className="tx-card-accent" style={{ background: `linear-gradient(90deg, ${product.color} 0%, transparent 100%)` }} />
@@ -73,7 +55,6 @@ function ProductCard3D({ product }: { product: ProductManifest }) {
           <h3 className="tx-card-name">{product.name}</h3>
           <p className="tx-card-tagline">{product.tagline}</p>
         </div>
-        <div className="tx-card-ver">v{product.version}</div>
       </div>
 
       {/* Description */}
@@ -112,13 +93,9 @@ function ProductCard3D({ product }: { product: ProductManifest }) {
       <div className="tx-card-ctas">
         {isLive ? (
           <>
-            <button
-              className="tx-btn-open"
-              style={{ '--btn-c': product.color } as React.CSSProperties}
-              onClick={() => navigate(product.homePath)}
-            >
+            <Link to={product.homePath} className="tx-btn-open">
               Open {product.name} →
-            </button>
+            </Link>
             {product.primaryDemoPath && (
               <a href={product.primaryDemoPath} className="tx-btn-demo" target="_blank" rel="noopener noreferrer">
                 Live Demo
@@ -140,10 +117,10 @@ function ProductCard3D({ product }: { product: ProductManifest }) {
                 {link.isNew && <span className="tx-new-pill">New</span>}
               </a>
             ) : (
-              <button key={link.label} className="tx-quicklink" onClick={() => navigate(link.path)}>
+              <Link key={link.label} to={link.path} className="tx-quicklink">
                 {link.label}
                 {link.isNew && <span className="tx-new-pill">New</span>}
-              </button>
+              </Link>
             )
           ))}
         </div>
@@ -152,33 +129,21 @@ function ProductCard3D({ product }: { product: ProductManifest }) {
   );
 }
 
-// ── Hero 3D Floating Stack ────────────────────────────────────────────
+// ── Hero picture ──────────────────────────────────────────────────────
 
-function HeroStack({ products }: { products: ProductManifest[] }) {
-  const stack = products.slice(0, 4);
+function HeroGrid() {
   return (
-    <div className="tx-hero-vis" aria-hidden="true">
-      <div className="tx-float-scene">
-        {stack.map((p, i) => (
-          <div
-            key={p.id}
-            className="tx-float-card"
-            style={{ '--fi': i, '--fc': p.color, '--fa': p.accentColor } as React.CSSProperties}
-          >
-            <div className="tx-float-icon" style={{ background: p.accentColor, color: p.color }}>
-              <Icon name={p.iconName} size={18} />
-            </div>
-            <div className="tx-float-text">
-              <div className="tx-float-name">{p.name}</div>
-              <div className="tx-float-sub">{p.tagline}</div>
-            </div>
-            <div className="tx-float-dot" style={{ background: p.color }} />
-          </div>
-        ))}
-        {/* Glow disc under the stack */}
-        <div className="tx-float-glow" style={{ background: `radial-gradient(ellipse, ${stack[0]?.color ?? '#4338ca'}55 0%, transparent 70%)` }} />
-      </div>
-    </div>
+    <figure className="tx-shot">
+      <div className="tx-shot-bar" aria-hidden="true"><i /><i /><i /></div>
+      <img
+        src="/images/guides/react-row-grouping-grid.png"
+        width={1488}
+        height={590}
+        alt="Tekivex UI data grid with customers grouped by region and a total for each group"
+        fetchPriority="high"
+      />
+      <figcaption>Row grouping and totals in the free Tekivex UI grid</figcaption>
+    </figure>
   );
 }
 
@@ -230,7 +195,7 @@ function FeaturedGuides() {
 // ── Platform Page ─────────────────────────────────────────────────────
 
 export function PlatformPage() {
-  const { config, products, navigate } = usePlatform();
+  const { products } = usePlatform();
 
   const launched   = products.filter(p => p.status !== 'coming-soon');
   const comingSoon = products.filter(p => p.status === 'coming-soon');
@@ -243,67 +208,34 @@ export function PlatformPage() {
   ];
 
   return (
-    <div className="tx-page">
-
-      {/* ── Ambient background ── */}
-      <div className="tx-bg" aria-hidden="true">
-        <div className="tx-orb tx-orb-1" />
-        <div className="tx-orb tx-orb-2" />
-        <div className="tx-orb tx-orb-3" />
-        <div className="tx-grid-overlay" />
-      </div>
+    <div className="tx-page tx-home">
 
       {/* ── Hero ── */}
       <section className="tx-hero">
+        <div className="tx-aurora" aria-hidden="true"><i /><i /><i /></div>
         <div className="tx-hero-content">
-          <span className="tx-eyebrow-pill">
-            <span className="tx-eyebrow-dot" />
-            {launched.length} products live · {comingSoon.length} on roadmap
-          </span>
-
+          <span className="tx-eyebrow-pill">Free to use · No sign-up</span>
           <h1 className="tx-hero-title">
-            <span className="tx-gradient-text">{config.name}</span>
+            Free React data grid and <span className="tx-gradient-text">private PDF tools</span>
           </h1>
-          <p className="tx-hero-tagline">{config.tagline}</p>
-
+          <p className="tx-hero-tagline">
+            Group rows, add totals and pin columns without a paid plan. Merge, split and
+            compress PDFs in your browser, without uploading them.
+          </p>
+          <div className="tx-hero-ctas">
+            <a href="/ui/csv-to-grid" className="tx-hero-primary">Try the grid with your CSV</a>
+            <Link to="/tools" className="tx-hero-secondary">Open the PDF tools</Link>
+          </div>
           <div className="tx-hero-pills">
             {launched.map(p => (
-              <button
-                key={p.id}
-                className="tx-hero-pill"
-                style={{ '--pc': p.color } as React.CSSProperties}
-                onClick={() => navigate(p.homePath)}
-              >
-                <Icon name={p.iconName} size={12} />
+              <Link key={p.id} to={p.homePath} className="tx-hero-pill">
+                <Icon name={p.iconName} size={13} />
                 {p.name}
-              </button>
+              </Link>
             ))}
-            {comingSoon.map(p => (
-              <span key={p.id} className="tx-hero-pill tx-hero-pill-soon">
-                <Icon name={p.iconName} size={12} />
-                {p.name}
-                <em>soon</em>
-              </span>
-            ))}
-          </div>
-
-          <div className="tx-hero-ctas">
-            <button
-              className="tx-cta-btn"
-              onClick={() => document.getElementById('tx-guides')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Read the Guides
-            </button>
-            <button
-              className="tx-btn-demo"
-              onClick={() => document.getElementById('tx-products')?.scrollIntoView({ behavior: 'smooth' })}
-            >
-              Explore Products
-            </button>
           </div>
         </div>
-
-        <HeroStack products={launched} />
+        <HeroGrid />
       </section>
 
       {/* ── Stats bar ── */}
@@ -347,7 +279,7 @@ export function PlatformPage() {
           Available <span className="tx-gradient-text">now</span>
         </h2>
         <div className="tx-products-grid">
-          {launched.map(p => <ProductCard3D key={p.id} product={p} />)}
+          {launched.map(p => <ProductCard key={p.id} product={p} />)}
         </div>
       </section>
 
@@ -363,7 +295,7 @@ export function PlatformPage() {
             quality bar as everything already live on the platform.
           </p>
           <div className="tx-products-grid">
-            {comingSoon.map(p => <ProductCard3D key={p.id} product={p} />)}
+            {comingSoon.map(p => <ProductCard key={p.id} product={p} />)}
           </div>
         </section>
       )}
@@ -384,12 +316,8 @@ export function PlatformPage() {
             commercial support, partnerships, and what we're building next.
           </p>
           <div className="tx-cta-actions">
-            <button className="tx-cta-btn" onClick={() => navigate('/products')}>
-              Explore Products
-            </button>
-            <button className="tx-btn-demo" onClick={() => navigate('/contact')}>
-              Contact Us
-            </button>
+            <Link to="/products" className="tx-cta-btn">Explore Products</Link>
+            <Link to="/contact" className="tx-btn-demo">Contact Us</Link>
           </div>
         </div>
       </section>
