@@ -1,13 +1,13 @@
 import { Link } from '../App';
 import { Icon } from '../icons/Icon';
+import { HeroPanel } from '../layout/HeroPanel';
 import { getAllTools } from './registry';
 
 export function ToolsHub() {
   const tools = getAllTools();
   return (
     <div className="tools-hub" data-testid="tools-hub">
-      <header className="uc-hub-header">
-        <div className="uc-hub-eyebrow">Free Tools</div>
+      <HeroPanel>
         <h1 className="uc-hub-title">
           Free tools that <span className="tx-gradient-text">never upload your files</span>
         </h1>
@@ -16,7 +16,7 @@ export function ToolsHub() {
           data are processed on your device and never sent to a server — there is nothing
           for us to store, scan, or leak. No accounts, no watermarks, no file limits from us.
         </p>
-      </header>
+      </HeroPanel>
 
       <div className="tools-grid">
         {tools.map((t) => (

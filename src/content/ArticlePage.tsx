@@ -1,4 +1,4 @@
-import { Link, navigate } from '../App';
+import { Link } from '../App';
 import { AdSlot } from '../ads/AdSlot';
 import { Markdown } from './Markdown';
 import { getArticle, getArticlesByProduct } from './registry';
@@ -103,9 +103,7 @@ export function ArticlePage({ slug }: { slug: string }) {
             <p>{product.tagline}</p>
           </div>
           <div className="uc-product-cta-actions">
-            <button className="uc-btn-primary" onClick={() => navigate(product.homePath)}>
-              Explore {product.name}
-            </button>
+            <Link to={product.homePath} className="uc-btn-primary">Explore {product.name}</Link>
             {product.primaryDemoPath && (
               <a className="uc-btn-secondary" href={product.primaryDemoPath} target="_blank" rel="noopener noreferrer">
                 Live demo →
